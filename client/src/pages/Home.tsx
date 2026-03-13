@@ -187,7 +187,7 @@ export default function Home() {
 
     const isFirstVisit = !visitedSteps.current.has(index);
     const isNodeToNodeTravel = currentStep >= 0 && currentStep !== index;
-    const PRE_ZOOM = 650;
+    const PRE_ZOOM = 350;
     const TRAVEL = 3350;
     const travelArrivalMs = PRE_ZOOM + TRAVEL;
     const arrivalAnimationDelay = isNodeToNodeTravel ? travelArrivalMs : 800;

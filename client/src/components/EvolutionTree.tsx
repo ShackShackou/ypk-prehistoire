@@ -343,7 +343,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           gsap.killTweensOf(robotNode);
           if (svgRef.current) gsap.killTweensOf(svgRef.current);
 
-          const PRE_ZOOM_DURATION = 0.65;
+          const PRE_ZOOM_DURATION = 0.35;
           const TRAVEL_DURATION = 3.35;
           const travelScale = CLOSE_VIEW_SCALE;
           const targetScale = CLOSE_VIEW_SCALE;
@@ -392,7 +392,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           const renderTravelFrame = (progress: number) => {
             const clampedProgress = Math.max(0, Math.min(1, progress));
-            const motionProgress = getTravelBrakedProgress(clampedProgress, approachBrakeStart, hideProgressRatio, 0.15);
+            const motionProgress = clampedProgress;
             const pointProgress = getTravelPointProgress(markers.spawn, markers.settle, motionProgress);
             const phaseState = getTravelPhaseState(pointProgress, markers);
             const point = pathEl.getPointAtLength(pathLength * pointProgress);
@@ -457,7 +457,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
             scale: preTravelCamera.scale,
             motion: preTravelProgress,
             duration: PRE_ZOOM_DURATION,
-            ease: "power2.in",
+            ease: "none",
             onUpdate: () => {
               if (cancelled) return;
               renderTravelFrame(preZoomState.motion);
@@ -766,7 +766,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle cx="0" cy="0" r="200" fill="url(#glow-blue)" pointerEvents="none" />
           <circle className="node-ring" r="55" stroke="#A855F7" />
           <circle className="node-core" r="24" fill="#030816" stroke="#A855F7" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(0); }} style={{ cursor: 'pointer' }} />
-          <circle cx="0" cy="-90" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(0) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(0) ? 'auto' : 'none' }}>
             {/* Explosion cosmique */}
             <circle cx="0" cy="0" r="60" fill="#A855F7" opacity="0.15" filter="url(#glow-f)">
@@ -797,7 +797,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle cx="0" cy="0" r="180" fill="url(#glow-blue)" pointerEvents="none" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-ring" r="52" stroke="#FFD700" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#FFD700" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(1); }} style={{ cursor: 'pointer' }} />
-          <circle cx="0" cy="-70" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-70" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -60)" className="char-idle" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(1) ? 'auto' : 'none' }}>
             {/* Soleil central */}
             <circle cx="0" cy="0" r="25" fill="#FFD700" opacity="0.6" filter="url(#glow-f)">
@@ -829,10 +829,10 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle
             cx="0"
             cy="-10"
-            r="130"
+            r="170"
             fill="#020611"
             style={{
-              filter: isLite ? 'none' : 'blur(20px)',
+              filter: isLite ? 'none' : 'blur(24px)',
               opacity: 0.95,
             }}
             pointerEvents="none"
@@ -862,7 +862,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(3); }} style={{ cursor: 'pointer' }} />
 
           {/* Contenu SVG Masqué par défaut (Révélé au clic) */}
-          <circle cx="0" cy="-90" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(3) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(3) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Arbre et Savane --- */}
@@ -950,7 +950,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(4) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(4); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-90" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(4) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(4) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Aride & Rocheux (Hadar, Ethiopie) --- */}
@@ -1039,7 +1039,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#FF0055" style={{ opacity: revealedSteps.has(5) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#FF0055" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(5); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-90" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(5) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(5) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Forêt très dense / Impasse écologique --- */}
@@ -1139,7 +1139,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(6) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(6); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(6) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(6) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Grotte ou Campement nocturne --- */}
@@ -1300,7 +1300,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(7) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(7); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(7) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(7) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Toundra / Steppe glaciaire (Froid, herbes rases) --- */}
@@ -1435,7 +1435,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#FF0055" style={{ opacity: revealedSteps.has(8) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#FF0055" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(8); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" style={{ opacity: revealedSteps.has(8) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(8) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Blizzard Glaciaire (Fin du Pléistocène) --- */}
@@ -1557,7 +1557,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(9) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(9); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(9) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(9) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Paroi de Grotte Calcaire --- */}
@@ -1722,7 +1722,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(10) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(10); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(10) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(10) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Forêt tempérée post-glaciaire (Clairière) --- */}
@@ -1924,7 +1924,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(11) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(11); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-95" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(11) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(11) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Monde sédentaire (Cultures et Mégalithes) --- */}
@@ -2077,7 +2077,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="50" stroke="#00F0FF" style={{ opacity: revealedSteps.has(12) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(12); }} style={{ cursor: 'pointer' }} />
 
-          <circle cx="0" cy="-100" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+          <circle cx="0" cy="-100" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
           <g transform="translate(0, -90)" className="char-idle" style={{ opacity: revealedSteps.has(12) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(12) ? 'auto' : 'none' }}>
 
             {/* --- DÉCOR : Ziggourat lointaine et Cités de Mésopotamie --- */}
