@@ -221,9 +221,12 @@ export function getTravelPhaseState(progress: number, markers: TravelPhaseMarker
   };
 }
 
-/** Opacité du robot pour fade-in/out progressif (évite le pop à l'entrée et à la sortie) */
-const FADE_IN_RANGE = 0.04;
-const FADE_OUT_RANGE = 0.12;
+const FADE_IN_RANGE = 0.12;
+const FADE_OUT_RANGE = 0.18;
+
+function smoothFade(t: number): number {
+  return t * t * (3 - 2 * t);
+}
 
 export function getTravelRobotOpacity(progress: number, markers: TravelPhaseMarkers): number {
   const p = clamp(progress, 0, 1);
@@ -234,12 +237,12 @@ export function getTravelRobotOpacity(progress: number, markers: TravelPhaseMark
 
   const fadeInEnd = reveal + FADE_IN_RANGE;
   if (p < fadeInEnd) {
-    return clamp((p - reveal) / FADE_IN_RANGE, 0, 1);
+    return smoothFade(clamp((p - reveal) / FADE_IN_RANGE, 0, 1));
   }
 
   const fadeOutStart = hide - FADE_OUT_RANGE;
   if (p > fadeOutStart) {
-    return clamp((hide - p) / FADE_OUT_RANGE, 0, 1);
+    return smoothFade(clamp((hide - p) / FADE_OUT_RANGE, 0, 1));
   }
 
   return 1;

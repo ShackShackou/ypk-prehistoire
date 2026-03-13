@@ -91,6 +91,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
   const travelEnergyHeadRef = useRef<SVGCircleElement>(null);
   const speedTlRef = useRef<gsap.core.Timeline | null>(null);
   const speedlinesActiveRef = useRef(false);
+  const travelJustEndedRef = useRef(false);
   const [isTraveling, setIsTraveling] = useState(false);
   const [showSpeedlines, setShowSpeedlines] = useState(false);
 
@@ -228,8 +229,8 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
     currentTrans.current = transform;
     if (!svgRef.current) return;
 
-    // If the user is actively dragging the mouse or wheeling, we want 1:1 direct tracking without GSAP interpolation lag
-    if (isDragging.current || isWheeling.current) {
+    if (isDragging.current || isWheeling.current || travelJustEndedRef.current) {
+      travelJustEndedRef.current = false;
       gsap.set(svgRef.current, {
         x: transform.x,
         y: transform.y,
@@ -238,7 +239,6 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         overwrite: true
       });
     } else {
-      // Smooth camera interpolation for clicks, timeline, minimap jumps
       gsap.to(svgRef.current, {
         x: transform.x,
         y: transform.y,
@@ -434,16 +434,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           const spawnOpacity = getTravelRobotOpacity(markers.spawn, markers);
           setRobotPose(spawnPoint.x, spawnPoint.y, startHeading, spawnOpacity);
 
-          const sourceCamera = sourceStep
-            ? getCameraTransformForPoint(
-                sourceFocusPoint ?? { x: sourceStep.x, y: sourceStep.y },
-                viewport,
-                CLOSE_VIEW_SCALE,
-                STEP_SCENE_FOCUS_OFFSET_X,
-                STEP_SCENE_FOCUS_OFFSET_Y,
-              )
-            : currentTrans.current;
-          const preZoomState = { ...sourceCamera, motion: 0 };
+          const preZoomState = { ...currentTrans.current, motion: 0 };
           preZoomTween = gsap.to(preZoomState, {
             x: preTravelCamera.x,
             y: preTravelCamera.y,
@@ -482,6 +473,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
               );
               cleanupTravelArtifacts();
               setIsTraveling(false);
+              travelJustEndedRef.current = true;
               applyTransformDirect(finalTransform);
               prevStepRef.current = toIdx;
               activeTransitionRef.current = null;

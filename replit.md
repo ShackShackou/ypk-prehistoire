@@ -73,3 +73,6 @@ TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
 - **Keyframes déplacés** : `@keyframes uiFadeIn` retiré d'un tag `<style>` inline JSX → placé dans index.css.
 - **TypeScript renforcé** : `any[]` → `Particle[]` dans ParticlesBackground.
 - **React performance** : `useMemo` pour la config contexte MiniMap, `useCallback` pour updateFromMap.
+- **Saut de caméra au départ corrigé** : le preZoom démarrait d'une position calculée (idéale) au lieu de la position réelle → maintenant part de `currentTrans.current`.
+- **Pop du robot corrigé** : plages de fondu augmentées (FADE_IN 0.04→0.12, FADE_OUT 0.12→0.18) + courbe smoothstep pour une émergence progressive.
+- **Jitter caméra à l'arrivée corrigé** : flag `travelJustEndedRef` empêche une double animation GSAP à la fin du voyage.
