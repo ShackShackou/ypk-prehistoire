@@ -16,16 +16,23 @@ export default function Timeline({ stepsData, currentStep, onStepClick, panelOpe
         {stepsData.map((step, index) => {
           const isActive = index === currentStep;
           const isPast = index < currentStep;
+          const distance = currentStep >= 0 ? Math.abs(index - currentStep) : 0;
+          const blurAmount = Math.min(distance * 0.8, 4);
+          const distanceOpacity = Math.max(1 - distance * 0.08, 0.5);
 
           return (
-            <div key={step.id} className="flex items-center flex-1 last:flex-none group cursor-none" onClick={() => onStepClick(index)}>
+            <div key={step.id} className="flex items-center flex-1 last:flex-none group cursor-none" onClick={() => onStepClick(index)}
+              style={{
+                filter: distance > 0 ? `blur(${blurAmount}px)` : 'none',
+                opacity: distanceOpacity,
+                transition: 'filter 0.5s ease, opacity 0.5s ease',
+              }}
+            >
               <div className="relative flex flex-col items-center">
-                {/* Tooltip on hover */}
                 <div className="absolute bottom-6 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap bg-panel-glass border border-neon-cyan text-white text-xs py-1 px-3 rounded pointer-events-none shadow-[0_0_10px_rgba(0,240,255,0.2)]">
                   {step.title}
                 </div>
 
-                {/* Robot directly on the active node */}
                 {isActive && (
                   <motion.div 
                     layoutId="timeline-robot"
@@ -39,7 +46,6 @@ export default function Timeline({ stepsData, currentStep, onStepClick, panelOpe
                   </motion.div>
                 )}
 
-                {/* Node */}
                 <div
                   className={`w-4 h-4 rounded-full border-2 transition-all duration-300 ${isActive
                     ? 'border-neon-gold bg-neon-gold shadow-[0_0_15px_#FFD700] scale-125'
@@ -50,7 +56,6 @@ export default function Timeline({ stepsData, currentStep, onStepClick, panelOpe
                 />
               </div>
 
-              {/* Connector Line */}
               {index < stepsData.length - 1 && (
                 <div className={`flex-1 mx-2 transition-all duration-500 ${isPast || isActive ? 'h-[4px] bg-[#00F0FF] shadow-[0_0_20px_#00F0FF,0_0_40px_rgba(0,240,255,0.7)]' : 'h-[2px] bg-slate-800'
                   }`} />
