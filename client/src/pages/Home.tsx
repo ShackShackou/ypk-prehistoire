@@ -242,6 +242,8 @@ export default function Home() {
     }, arrivalAnimationDelay);
   };
 
+  const MAIN_BRANCH_ORDER = [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 12];
+
   const nextStep = () => {
     if (isTransitioning) return;
     soundEngine.playClick();
@@ -250,10 +252,13 @@ export default function Home() {
     }
     setSubStepIndex(0);
 
-    let targetStep = currentStep + 1;
-    if (isGlobalView && lastViewedStep.current >= 0) {
-      targetStep = lastViewedStep.current + 1;
-    }
+    const base = isGlobalView && lastViewedStep.current >= 0
+      ? lastViewedStep.current
+      : currentStep;
+    const branchIdx = MAIN_BRANCH_ORDER.indexOf(base);
+    const targetStep = branchIdx >= 0 && branchIdx < MAIN_BRANCH_ORDER.length - 1
+      ? MAIN_BRANCH_ORDER[branchIdx + 1]
+      : base + 1;
 
     if (targetStep < stepsData.length) {
       activateStep(targetStep);
@@ -273,8 +278,14 @@ export default function Home() {
     soundEngine.playClick();
     if (subStepMode) setSubStepMode(false);
     setSubStepIndex(0);
-    if (currentStep > 0) {
-      activateStep(currentStep - 1);
+
+    const branchIdx = MAIN_BRANCH_ORDER.indexOf(currentStep);
+    const targetStep = branchIdx > 0
+      ? MAIN_BRANCH_ORDER[branchIdx - 1]
+      : currentStep - 1;
+
+    if (targetStep >= 0) {
+      activateStep(targetStep);
     } else {
       zoomGlobal();
     }

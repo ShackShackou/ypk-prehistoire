@@ -502,6 +502,13 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         const step = stepsData[toIdx];
         if (step) {
           setRobotPose(step.x, step.y, 0, 0);
+          const viewport = { width: window.innerWidth, height: window.innerHeight };
+          const destTransform = getCameraTransformForPoint(
+            step.x, step.y, CLOSE_VIEW_SCALE, viewport,
+            STEP_SCENE_FOCUS_OFFSET_X, STEP_SCENE_FOCUS_OFFSET_Y
+          );
+          applyTransformDirect(destTransform);
+          onTransformChange(destTransform);
           prevStepRef.current = toIdx;
           activeTransitionRef.current = null;
           onTravelComplete?.(toIdx);
