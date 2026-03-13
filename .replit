@@ -10,10 +10,9 @@ channel = "stable-24_05"
 language = "nodejs"
 
 [deployment]
-deploymentTarget = "autoscale"
+deploymentTarget = "cloudrun"
 build = ["npm", "run", "build"]
-publicDir = "dist"
-run = ["npm", "run", "start"]
+run = ["sh", "-c", "npm run start"]
 
 [[ports]]
 localPort = 5000
