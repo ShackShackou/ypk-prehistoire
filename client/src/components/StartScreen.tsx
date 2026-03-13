@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
 interface StartScreenProps {
     onStart: () => void;
@@ -135,6 +135,7 @@ const FART_ROBOT_SVG = `
 
 export default function StartScreen({ onStart }: StartScreenProps) {
     const robotWrapperRef = useRef<HTMLDivElement>(null);
+    const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
     const [showRobot, setShowRobot] = useState(false);
     const [showLogo, setShowLogo] = useState(false);
     const [showTitle, setShowTitle] = useState(false);
@@ -143,34 +144,38 @@ export default function StartScreen({ onStart }: StartScreenProps) {
     const [launched, setLaunched] = useState(false);
     const [gone, setGone] = useState(false);
 
-    // Staggered reveal
+    const addTimer = useCallback((fn: () => void, ms: number) => {
+        const t = setTimeout(fn, ms);
+        timersRef.current.push(t);
+        return t;
+    }, []);
+
     useEffect(() => {
         const t0 = setTimeout(() => setShowRobot(true), 100);
         const t1 = setTimeout(() => setShowLogo(true), 400);
         const t2 = setTimeout(() => setShowTitle(true), 900);
         const t3 = setTimeout(() => setShowTeaser(true), 1400);
         const t4 = setTimeout(() => setShowButton(true), 1900);
-        return () => { clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4); };
+        return () => {
+            clearTimeout(t0); clearTimeout(t1); clearTimeout(t2); clearTimeout(t3); clearTimeout(t4);
+            timersRef.current.forEach(t => clearTimeout(t));
+        };
     }, []);
 
     const handleLetsGo = () => {
         if (launched) return;
         setLaunched(true);
 
-        // Add .playing class to trigger CSS animations (no DOM swap!)
         if (robotWrapperRef.current) {
             robotWrapperRef.current.classList.add('playing');
         }
 
-        // Trigger the fart sound!
         const fartSound = new Audio('/assets/audio/fart-with-reverb.mp3');
         fartSound.volume = 0.8;
         fartSound.play().catch(e => console.warn('Audio play failed', e));
 
-        // Tell main app to start (camera positions behind our black overlay)
-        setTimeout(() => onStart(), 1500);
-        // Then fade out our black overlay gently to reveal the ready page (softer)
-        setTimeout(() => setGone(true), 2000);
+        addTimer(() => onStart(), 1500);
+        addTimer(() => setGone(true), 2000);
     };
 
     if (gone) {

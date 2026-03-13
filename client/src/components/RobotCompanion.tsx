@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { RobotIdle, RobotReact, RobotPanic } from "./RobotAssets";
 import { soundEngine } from "@/lib/soundEngine";
@@ -11,6 +11,13 @@ interface RobotCompanionProps {
 export const RobotCompanion: React.FC<RobotCompanionProps> = ({ currentStep, inline }) => {
     const [isHovered, setIsHovered] = useState(false);
     const [clicked, setClicked] = useState(false);
+    const clickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (clickTimerRef.current) clearTimeout(clickTimerRef.current);
+        };
+    }, []);
 
     // Determine robot state
     let RobotState = RobotIdle;
@@ -36,7 +43,8 @@ export const RobotCompanion: React.FC<RobotCompanionProps> = ({ currentStep, inl
     const handleClick = () => {
         soundEngine.playClick();
         setClicked(true);
-        setTimeout(() => setClicked(false), 2000);
+        if (clickTimerRef.current) clearTimeout(clickTimerRef.current);
+        clickTimerRef.current = setTimeout(() => setClicked(false), 2000);
     };
 
     return (

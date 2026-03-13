@@ -76,3 +76,6 @@ TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
 - **Saut de caméra au départ corrigé** : le preZoom démarrait d'une position calculée (idéale) au lieu de la position réelle → maintenant part de `currentTrans.current`.
 - **Pop du robot corrigé** : plages de fondu augmentées (FADE_IN 0.04→0.12, FADE_OUT 0.12→0.18) + courbe smoothstep pour une émergence progressive.
 - **Jitter caméra à l'arrivée corrigé** : flag `travelJustEndedRef` empêche une double animation GSAP à la fin du voyage.
+- **Race condition corrigée (Home.tsx)** : les `setTimeout` dans `activateStep` et le callback BigBangIntro sont maintenant traqués via `pendingTimersRef` et annulés lors d'un nouveau clic ou au démontage — empêche les animations concurrentes si l'utilisateur clique rapidement.
+- **Timer cleanup (RobotCompanion)** : le `setTimeout` de 2s pour reset du clic est maintenant nettoyé au démontage.
+- **Timer cleanup (StartScreen)** : les `setTimeout` de `handleLetsGo` sont traqués et nettoyés au démontage.

@@ -49,6 +49,22 @@ export default function Home() {
   const [treeNavOpen, setTreeNavOpen] = useState(false);
   const [trophyListOpen, setTrophyListOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const pendingTimersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+
+  const clearPendingTimers = useCallback(() => {
+    pendingTimersRef.current.forEach(t => clearTimeout(t));
+    pendingTimersRef.current = [];
+  }, []);
+
+  const addTimer = useCallback((fn: () => void, ms: number) => {
+    const t = setTimeout(fn, ms);
+    pendingTimersRef.current.push(t);
+    return t;
+  }, []);
+
+  useEffect(() => {
+    return () => clearPendingTimers();
+  }, [clearPendingTimers]);
 
   const [transform, setTransform] = useState({ x: 0, y: 0, scale: 1 });
 
@@ -164,6 +180,8 @@ export default function Home() {
   const activateStep = (index: number) => {
     if (isTransitioning) return;
 
+    clearPendingTimers();
+
     setIsGlobalView(false);
     setSubStepMode(false);
     setSubStepIndex(0);
@@ -192,30 +210,26 @@ export default function Home() {
       };
 
       if (currentStep === 2) {
-        replayTheia(); // Replay explicitly when clicked while already focused
+        replayTheia();
       } else {
-        setTimeout(replayTheia, arrivalAnimationDelay);
+        addTimer(replayTheia, arrivalAnimationDelay);
       }
     }
 
-    setTimeout(() => {
+    addTimer(() => {
       if (isFirstVisit) {
         visitedSteps.current.add(index);
         setRevealedSteps(prev => new Set(prev).add(index));
 
-
-
-        // Raptor easter egg
         if (index === 8) {
-          setTimeout(() => {
+          addTimer(() => {
             if (window.triggerRaptor) window.triggerRaptor();
           }, 500);
         }
       }
     }, revealDelay);
 
-    setTimeout(() => {
-      // Start destination scene animations only after the travel has visually settled.
+    addTimer(() => {
       const nodeGroup = document.getElementById('node-' + index);
       if (nodeGroup) {
         const anims = nodeGroup.querySelectorAll('animate, animateTransform, animateMotion');
@@ -226,7 +240,6 @@ export default function Home() {
         });
       }
     }, arrivalAnimationDelay);
-    // Panel does NOT auto-open — user clicks the side-tab to open it
   };
 
   const nextStep = () => {
@@ -330,8 +343,8 @@ export default function Home() {
           onTriggerMusic={() => setMusicAutoplayRequested(true)}
           onComplete={() => {
             setBigBangDone(true);
-            setTimeout(() => activateStep(0), 100);
-            setTimeout(() => setBadgesReady(true), 5000);
+            addTimer(() => activateStep(0), 100);
+            addTimer(() => setBadgesReady(true), 5000);
           }}
         />
       )}
