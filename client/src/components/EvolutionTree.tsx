@@ -2135,10 +2135,10 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         {/* ═══════════════════════════════════════════════════════════════════ */}
 
         {/* Place Phylogenetic Tree WAY off to the East to prevent accidental zooming */}
-        <PhyloScene transform="translate(18000, 1000)" />
+        <PhyloScene transform="translate(50000, 1000)" />
 
         {/* Place Migration Map WAY off to the West to prevent accidental zooming */}
-        <MigrationScene transform="translate(-16000, 1000)" onSelectRoute={(txt) => { console.log(txt) }} />
+        <MigrationScene transform="translate(-50000, 1000)" onSelectRoute={(txt) => { console.log(txt) }} />
 
         {/* TRAVEL ROBOT — rendered LAST so it paints ON TOP of all nodes */}
         <g

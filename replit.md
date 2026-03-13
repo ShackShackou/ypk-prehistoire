@@ -45,6 +45,7 @@ Toutes les coordonnées sont cohérentes entre evolutionData.ts et EvolutionTree
 `transX = vpW/2 - pixelX` pour centrer le nœud à l'écran.
 TREE_VIEWBOX_X_OFFSET = 2780 (défini dans travelMath.ts).
 SVG viewBox: "-2780 0 15280 4200".
+PhyloScene at x=50000, MigrationScene at x=-50000 (far from main tree to prevent accidental visibility on zoom-out).
 
 ## Animation technique
 - Les animations SVG des scènes (beginElement) se déclenchent uniquement à la première visite de chaque nœud (tracking via `animatedSteps` ref dans Home.tsx)

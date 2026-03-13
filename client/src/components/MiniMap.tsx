@@ -21,13 +21,13 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
 
   const { context, sceneW, sceneH, svgOffsetX, svgOffsetY } = useMemo(() => {
     let ctx = 'tree';
-    if (transform.x < -3000) ctx = 'phylo';
-    else if (transform.x > 3000) ctx = 'migration';
+    if (transform.x < -20000) ctx = 'phylo';
+    else if (transform.x > 20000) ctx = 'migration';
 
     const configs: Record<string, { sceneW: number; sceneH: number; svgOffsetX: number; svgOffsetY: number }> = {
       tree: { sceneW: 8880, sceneH: 4200, svgOffsetX: -2280, svgOffsetY: 0 },
-      phylo: { sceneW: 4000, sceneH: 2000, svgOffsetX: 18000, svgOffsetY: 1000 },
-      migration: { sceneW: 3000, sceneH: 1500, svgOffsetX: -16000, svgOffsetY: 1000 },
+      phylo: { sceneW: 4000, sceneH: 2000, svgOffsetX: 50000, svgOffsetY: 1000 },
+      migration: { sceneW: 3000, sceneH: 1500, svgOffsetX: -50000, svgOffsetY: 1000 },
     };
 
     return { context: ctx, ...configs[ctx] };

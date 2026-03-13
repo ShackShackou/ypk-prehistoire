@@ -147,7 +147,7 @@ export default function Home() {
 
   // If currentStep is -1 and we are not in global view bounding box, we are likely in a Spatial UI
   // transform.x is the screen pan. Since 0 is center, if we pan to +18000 it will be highly negative.
-  const isFarAway = transform.x < -8000 || transform.x > 8000;
+  const isFarAway = transform.x < -20000 || transform.x > 20000;
 
   const focusStep = (index: number) => {
     if (index < 0 || index >= stepsData.length) return;
@@ -395,18 +395,18 @@ export default function Home() {
           <h1 className="m-0 font-display text-2xl text-white drop-shadow-[0_0_15px_#00F0FF] tracking-widest uppercase">
             {currentStep >= 0
               ? stepsData[currentStep]?.title
-              : transform.x < -3000
+              : transform.x < -20000
                 ? "Arbre Phylogénétique"
-                : transform.x > 3000
+                : transform.x > 20000
                   ? "Migrations d'Homo Sapiens"
                   : "L'Arbre de l'Évolution"}
           </h1>
           <h2 className={`m-0 mt-1.5 text-xs tracking-[4px] font-normal uppercase text-neon-cyan`}>
             {currentStep >= 0
               ? stepsData[currentStep]?.date
-              : transform.x < -3000
+              : transform.x < -20000
                 ? "Des 3 Domaines du Vivant à Homo Sapiens"
-                : transform.x > 3000
+                : transform.x > 20000
                   ? "De -300 000 à -10 000 ans"
                   : "Archives Paléontologiques"}
           </h2>
@@ -633,10 +633,10 @@ export default function Home() {
             // Fly to East coordinates where PhyloScene is located
             const vpW = window.innerWidth;
             const vpH = window.innerHeight;
-            // PhyloScene is located at x=18000, y=1000 with a viewBox of 4000x2000.
-            // Center is roughly x=20000, y=2000.
+            // PhyloScene is located at x=50000, y=1000 with a viewBox of 4000x2000.
+            // Center is roughly x=52000, y=2000.
             const scale = Math.min((vpW - 100) / 4500, (vpH - 100) / 2000);
-            updateCamera(20000, 2000, scale, false);
+            updateCamera(52000, 2000, scale, false);
           }}
           onMouseEnter={() => soundEngine.playHover()}
           className="bg-panel-glass backdrop-blur-md border border-neon-cyan/40 text-neon-cyan px-2 rounded-lg flex items-center justify-center gap-1.5 hover:bg-neon-cyan/20 transition-all duration-300 shadow-[0_0_10px_rgba(0,240,255,0.1)] w-8 lg:w-[120px] h-[28px] whitespace-nowrap"
@@ -658,10 +658,10 @@ export default function Home() {
             // Fly to West coordinates where MigrationScene is located
             const vpW = window.innerWidth;
             const vpH = window.innerHeight;
-            // MigrationScene is located at x=-16000, y=1000, scaled x3. Effectively 3000x1500.
-            // Center is roughly x=-14500, y=1750
+            // MigrationScene is located at x=-50000, y=1000, scaled x3. Effectively 3000x1500.
+            // Center is roughly x=-48500, y=1750
             const scale = Math.min((vpW - 100) / 3000, (vpH - 100) / 1500);
-            updateCamera(-14500, 1750, scale, false);
+            updateCamera(-48500, 1750, scale, false);
           }}
           onMouseEnter={() => soundEngine.playHover()}
           className="bg-panel-glass backdrop-blur-md border border-neon-gold/40 text-neon-gold px-2 rounded-lg flex items-center justify-center gap-1.5 hover:bg-neon-gold/20 transition-all duration-300 shadow-[0_0_10px_rgba(255,215,0,0.1)] w-8 lg:w-[120px] h-[28px] whitespace-nowrap"
