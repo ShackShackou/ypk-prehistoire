@@ -270,7 +270,6 @@ export const SubStepRoller: React.FC<SubStepRollerProps> = ({ step, subStepIndex
       <div className="pointer-events-auto flex items-start gap-8">
           <div className="flex w-[72px] shrink-0 items-center justify-center pt-[142px]">
             <div className="relative h-[620px] w-[24px]">
-              <div className="absolute -inset-x-3 -inset-y-2 rounded-full bg-[#030816]/80 backdrop-blur-md" />
               <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-cyan-400/18" />
 
               {items.map((item, index) => {
@@ -313,9 +312,6 @@ export const SubStepRoller: React.FC<SubStepRollerProps> = ({ step, subStepIndex
               perspectiveOrigin: "50% 50%",
               touchAction: "none",
               overscrollBehavior: "none",
-              background: "rgba(3, 8, 22, 0.70)",
-              backdropFilter: "blur(12px)",
-              WebkitBackdropFilter: "blur(12px)",
               WebkitMaskImage:
                 "linear-gradient(to bottom, transparent 0%, black 12%, black 88%, transparent 100%)",
               maskImage:

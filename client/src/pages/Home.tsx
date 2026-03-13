@@ -117,7 +117,7 @@ export default function Home() {
     const markerX = (vpW / 2) - (rollerWidth / 2) + (markerColumnWidth / 2);
     const markerY = (vpH / 2) - (rollerHeight / 2) + markerTopOffset;
     const scale = 1.8;
-    const screenX = markerX - 80;
+    const screenX = markerX - 260;
     const screenY = markerY - 60;
     updateCameraToScreenPoint(data.x, data.y, scale, screenX, screenY);
   };
