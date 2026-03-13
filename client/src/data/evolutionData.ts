@@ -29,7 +29,7 @@ export interface EvolutionStep {
 
 export const stepsData: EvolutionStep[] = [
   {
-    id: 0, x: -1600, y: 3800, pathDraw: [],
+    id: 0, x: -2880, y: 4040, pathDraw: [],
     title: "Le Big Bang", date: "Il y a ~13,8 Milliards d'années",
     video: "https://via.placeholder.com/800x450?text=Vid%C3%A9o+en+attente",
     img: "https://via.placeholder.com/800x450?text=Image+en+attente",
@@ -51,7 +51,7 @@ export const stepsData: EvolutionStep[] = [
     hologramSrc: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/CMB_Timeline300_no_WMAP.jpg/400px-CMB_Timeline300_no_WMAP.jpg"
   },
   {
-    id: 1, x: 0, y: 3500, pathDraw: ['path-0-1'],
+    id: 1, x: -640, y: 3620, pathDraw: ['path-0-1'],
     title: "Formation du Système Solaire", date: "Il y a ~4,6 Milliards d'années",
     video: "https://via.placeholder.com/800x450?text=Vid%C3%A9o+en+attente",
     img: "https://via.placeholder.com/800x450?text=Image+en+attente",

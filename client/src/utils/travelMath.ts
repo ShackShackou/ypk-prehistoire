@@ -45,7 +45,7 @@ export interface TravelRobotOrientation {
   facingSign: 1 | -1;
 }
 
-export const TREE_VIEWBOX_X_OFFSET = 1500;
+export const TREE_VIEWBOX_X_OFFSET = 2780;
 export const TRAVEL_DEZOOM_START = 0.85;
 export const TRAVEL_CAMERA_FOCUS_OFFSET_X = 0;
 export const TRAVEL_CAMERA_FOCUS_OFFSET_Y = 0;

@@ -25,7 +25,7 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
     else if (transform.x > 3000) ctx = 'migration';
 
     const configs: Record<string, { sceneW: number; sceneH: number; svgOffsetX: number; svgOffsetY: number }> = {
-      tree: { sceneW: 7600, sceneH: 4200, svgOffsetX: -1000, svgOffsetY: 0 },
+      tree: { sceneW: 8880, sceneH: 4200, svgOffsetX: -2280, svgOffsetY: 0 },
       phylo: { sceneW: 4000, sceneH: 2000, svgOffsetX: 18000, svgOffsetY: 1000 },
       migration: { sceneW: 3000, sceneH: 1500, svgOffsetX: -16000, svgOffsetY: 1000 },
     };
@@ -45,7 +45,7 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
   const sceneX = ((vpW / 2) - transform.x) / transform.scale;
   const sceneY = ((vpH / 2) - transform.y) / transform.scale;
 
-  const localSceneX = sceneX - 1000 - svgOffsetX;
+  const localSceneX = sceneX - 2280 - svgOffsetX;
   const localSceneY = sceneY - svgOffsetY;
 
   const rectX = (localSceneX / sceneW) * mapW - (viewRectW / 2);
@@ -65,7 +65,7 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
     const targetSvgY = targetLocalSceneY + svgOffsetY;
 
     const targetScale = transform.scale;
-    const pixelX = (targetSvgX + 1000) * targetScale;
+    const pixelX = (targetSvgX + 2280) * targetScale;
     const pixelY = targetSvgY * targetScale;
 
     const transX = (vpW / 2) - pixelX;
@@ -107,13 +107,13 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
       <div className="absolute inset-0 opacity-40 rounded-full" style={{ backgroundImage: 'radial-gradient(#00F0FF 1px, transparent 1px)', backgroundSize: '15px 15px' }} />
 
       {context === 'tree' && (
-        <svg width="100%" height="100%" viewBox="-1000 0 7600 4200" preserveAspectRatio="none" className="absolute inset-0 pointer-events-none opacity-50">
-          <path d="M -500 3800 C -300 3700 -100 3600 0 3500 L 500 3200 L 1200 2800 L 1900 2400 L 2600 2000 L 3300 1600 L 4000 1200 L 4700 800 L 5400 400" fill="none" stroke="#00F0FF" strokeWidth="40" strokeLinecap="round" />
+        <svg width="100%" height="100%" viewBox="-2280 0 8880 4200" preserveAspectRatio="none" className="absolute inset-0 pointer-events-none opacity-50">
+          <path d="M -1780 4040 C -1400 3900 -1100 3750 -640 3620 L 500 3200 L 1200 2800 L 1900 2400 L 2600 2000 L 3300 1600 L 4000 1200 L 4700 800 L 5400 400" fill="none" stroke="#00F0FF" strokeWidth="40" strokeLinecap="round" />
           <path d="M 1900 2400 C 2050 2600 2150 2800 2300 2900" fill="none" stroke="#FF0055" strokeWidth="40" strokeLinecap="round" />
           <path d="M 3300 1600 C 3450 1800 3550 1950 3700 2100" fill="none" stroke="#FF0055" strokeWidth="40" strokeLinecap="round" />
 
-          <circle cx="-500" cy="3800" r="80" fill="#A855F7" />
-          <circle cx="0" cy="3500" r="80" fill="#FFD700" />
+          <circle cx="-1780" cy="4040" r="80" fill="#A855F7" />
+          <circle cx="-640" cy="3620" r="80" fill="#FFD700" />
           <circle cx="500" cy="3200" r="80" fill="#FFF" />
           <circle cx="1200" cy="2800" r="80" fill="#FFF" />
           <circle cx="1900" cy="2400" r="80" fill="#FFF" />

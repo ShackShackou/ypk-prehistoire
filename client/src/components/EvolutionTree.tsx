@@ -679,9 +679,9 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
   return (
     <div id="viewport" className="w-screen h-screen absolute top-0 left-0 cursor-none"
       onMouseDown={handleMouseDown} onMouseMove={handleMouseMove} onMouseUp={handleMouseUp} onMouseLeave={handleMouseUp} onWheel={handleWheel} onClick={handleBackgroundClick}>
-      <svg ref={svgRef} id="tree-canvas" viewBox="-1500 0 14000 4200" xmlns="http://www.w3.org/2000/svg"
+      <svg ref={svgRef} id="tree-canvas" viewBox="-2780 0 15280 4200" xmlns="http://www.w3.org/2000/svg"
         style={{ willChange: 'transform', contain: 'layout style', overflow: 'visible' }}
-        className={`w-[14000px] h-[4200px] origin-top-left ${revealedSteps.has(visualCurrentStep) ? 'scene-focused' : ''}`}>
+        className={`w-[15280px] h-[4200px] origin-top-left ${revealedSteps.has(visualCurrentStep) ? 'scene-focused' : ''}`}>
 
         <defs>
           <radialGradient id="glow-blue" cx="50%" cy="50%" r="50%"><stop offset="0%" stopColor="#00F0FF" stopOpacity="0.2" /><stop offset="100%" stopColor="#00F0FF" stopOpacity="0" /></radialGradient>
@@ -707,8 +707,8 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
         {/* ═══════════════ DIAGONAL BRANCH PATHS ═══════════════ */}
         <g id="paths-bg">
-          {displayStep < 1 && <path d="M -1600 3800 C -1100 3810 -500 3490 0 3500" className="branch-bg" />}
-          {displayStep < 2 && <path d="M 0 3500 C 500 3510 1100 3190 1600 3200" className="branch-bg" />}
+          {displayStep < 1 && <path d="M -2880 4040 C -2184 4000 -1336 3660 -640 3620" className="branch-bg" />}
+          {displayStep < 2 && <path d="M -640 3620 C 56 3580 904 3240 1600 3200" className="branch-bg" />}
           {displayStep < 3 && <path d="M 1600 3200 C 2496 3160 2944 2840 3840 2800" className="branch-bg" />}
           {displayStep < 4 && <path d="M 3840 2800 C 4736 2760 5184 2440 6080 2400" className="branch-bg" />}
           {displayStep < 5 && <path d="M 6080 2400 C 6592 2450 6848 2850 7360 2900" className="branch-bg" />}
@@ -721,10 +721,10 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           {displayStep < 12 && <path d="M 17280 400 C 18176 360 18624 40 19520 0" className="branch-bg" />}
         </g>
         <g id="paths-fg">
-          <path id="path-0-1" d="M -1600 3800 C -1100 3810 -500 3490 0 3500" className={`branch-active ${displayStep >= 1 ? 'drawn' : ''}`} />
-          <path id="path-0-1e" d="M -1600 3800 C -1100 3810 -500 3490 0 3500" className="branch-energy" />
-          <path id="path-1-2" d="M 0 3500 C 500 3510 1100 3190 1600 3200" className={`branch-active ${displayStep >= 2 ? 'drawn' : ''}`} />
-          <path id="path-1-2e" d="M 0 3500 C 500 3510 1100 3190 1600 3200" className="branch-energy" />
+          <path id="path-0-1" d="M -2880 4040 C -2184 4000 -1336 3660 -640 3620" className={`branch-active ${displayStep >= 1 ? 'drawn' : ''}`} />
+          <path id="path-0-1e" d="M -2880 4040 C -2184 4000 -1336 3660 -640 3620" className="branch-energy" />
+          <path id="path-1-2" d="M -640 3620 C 56 3580 904 3240 1600 3200" className={`branch-active ${displayStep >= 2 ? 'drawn' : ''}`} />
+          <path id="path-1-2e" d="M -640 3620 C 56 3580 904 3240 1600 3200" className="branch-energy" />
           <path id="path-1" d="M 1600 3200 C 2496 3160 2944 2840 3840 2800" className={`branch-active ${displayStep >= 3 ? 'drawn' : ''}`} />
           <path id="path-1e" d="M 1600 3200 C 2496 3160 2944 2840 3840 2800" className="branch-energy" />
           <path id="path-2" d="M 3840 2800 C 4736 2760 5184 2440 6080 2400" className={`branch-active ${displayStep >= 4 ? 'drawn' : ''}`} />
@@ -763,7 +763,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {/* NODE 0 : BIG BANG — Naissance de l'Univers                         */}
         {/* ═══════════════════════════════════════════════════════════════════ */}
-        <g id="node-0" className={`node-group unlocked ${visualCurrentStep === 0 ? 'active-now' : ''}`} transform="translate(-1600, 3800)" onClick={() => handleNodeClick(0)}>
+        <g id="node-0" className={`node-group unlocked ${visualCurrentStep === 0 ? 'active-now' : ''}`} transform="translate(-2880, 4040)" onClick={() => handleNodeClick(0)}>
           <circle cx="0" cy="0" r="200" fill="url(#glow-blue)" pointerEvents="none" />
           <circle className="node-ring" r="55" stroke="#A855F7" />
           <circle className="node-core" r="24" fill="#030816" stroke="#A855F7" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(0); }} style={{ cursor: 'pointer' }} />
@@ -794,7 +794,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         {/* ═══════════════════════════════════════════════════════════════════ */}
         {/* NODE 1 : SYSTÈME SOLAIRE — Formation planétaire                    */}
         {/* ═══════════════════════════════════════════════════════════════════ */}
-        <g id="node-1" className={`node-group ${revealedSteps.has(1) ? 'unlocked' : ''} ${visualCurrentStep === 1 ? 'active-now' : ''}`} transform="translate(0, 3500)" onClick={() => handleNodeClick(1)}>
+        <g id="node-1" className={`node-group ${revealedSteps.has(1) ? 'unlocked' : ''} ${visualCurrentStep === 1 ? 'active-now' : ''}`} transform="translate(-640, 3620)" onClick={() => handleNodeClick(1)}>
           <circle cx="0" cy="0" r="180" fill="url(#glow-blue)" pointerEvents="none" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-ring" r="52" stroke="#FFD700" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#FFD700" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(1); }} style={{ cursor: 'pointer' }} />

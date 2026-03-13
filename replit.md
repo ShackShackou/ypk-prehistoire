@@ -29,8 +29,8 @@ Outil de présentation interactif couvrant la période préhistorique complète 
 
 ## Coordonnées des nœuds SVG
 Toutes les coordonnées sont cohérentes entre evolutionData.ts et EvolutionTree.tsx :
-- Node 0 (Big Bang): x=-1600, y=3800
-- Node 1 (Système Solaire): x=0, y=3500
+- Node 0 (Big Bang): x=-2880, y=4040
+- Node 1 (Système Solaire): x=-640, y=3620
 - Node 2 (Théia): x=1600, y=3200
 - Node 3 (Paranthrope): x=3840, y=2800
 - Node 4 (Premiers hominidés): x=6080, y=2400
@@ -41,9 +41,10 @@ Toutes les coordonnées sont cohérentes entre evolutionData.ts et EvolutionTree
 - Node 9: x=12800, y=1200
 
 ## Formule Caméra
-`pixelX = (svgX + 1500) * scale` — le viewBox commence à x=-1500, donc l'offset est +1500.
+`pixelX = (svgX + 2780) * scale` — le viewBox commence à x=-2780, donc l'offset est +2780.
 `transX = vpW/2 - pixelX` pour centrer le nœud à l'écran.
-TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
+TREE_VIEWBOX_X_OFFSET = 2780 (défini dans travelMath.ts).
+SVG viewBox: "-2780 0 15280 4200".
 
 ## Animation technique
 - Les animations SVG des scènes (beginElement) se déclenchent uniquement à la première visite de chaque nœud (tracking via `animatedSteps` ref dans Home.tsx)

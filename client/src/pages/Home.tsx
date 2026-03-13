@@ -18,7 +18,7 @@ import { ChatOverlay } from "../components/ChatOverlay";
 import { SubStepRoller } from "../components/SubStepRoller";
 import { stepsData } from "../data/evolutionData";
 import { soundEngine } from "../lib/soundEngine";
-import { CLOSE_VIEW_SCALE, STEP_SCENE_FOCUS_OFFSET_X, STEP_SCENE_FOCUS_OFFSET_Y } from "../utils/travelMath";
+import { CLOSE_VIEW_SCALE, STEP_SCENE_FOCUS_OFFSET_X, STEP_SCENE_FOCUS_OFFSET_Y, TREE_VIEWBOX_X_OFFSET } from "../utils/travelMath";
 import { BookOpen, TreePine, Map, Music, Plus, Award, X, Trophy, Home as HomeIcon, Footprints, ThermometerSun, Gamepad2 } from "lucide-react";
 
 export default function Home() {
@@ -80,8 +80,7 @@ export default function Home() {
     // When targeting a node, the info panel (500px) will slide in from right,
     // so offset the scene left by half the panel width to keep it visually centered
     const panelOffset = isTargetingNode ? 500 : 0;
-    // SVG viewBox starts at x=-1500, so SVG coord x maps to pixel (x - (-1500)) = (x + 1500)
-    const pixelX = (x + focusOffsetX + 1500) * scale;
+    const pixelX = (x + focusOffsetX + TREE_VIEWBOX_X_OFFSET) * scale;
     const pixelY = (y - focusOffsetY) * scale;
     const transX = ((vpW - panelOffset) / 2) - pixelX;
     const transY = (vpH / 2) - pixelY;
@@ -97,7 +96,7 @@ export default function Home() {
     focusOffsetX: number = 0,
     focusOffsetY: number = 0,
   ) => {
-    const pixelX = (x + focusOffsetX + 1500) * scale;
+    const pixelX = (x + focusOffsetX + TREE_VIEWBOX_X_OFFSET) * scale;
     const pixelY = (y - focusOffsetY) * scale;
     setTransform({
       x: screenX - pixelX,
