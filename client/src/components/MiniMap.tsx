@@ -1,0 +1,167 @@
+import { useEffect, useRef, useState } from "react";
+
+interface MiniMapProps {
+  transform: { x: number, y: number, scale: number };
+  onTransformChange: (transform: { x: number, y: number, scale: number }) => void;
+  isOpen: boolean;
+}
+
+export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMapProps) {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  let context = 'tree';
+  if (transform.x < -3000) context = 'phylo';
+  else if (transform.x > 3000) context = 'migration';
+
+  let sceneW = 7600;
+  let sceneH = 4200;
+  let svgOffsetX = -1000;
+  let svgOffsetY = 0;
+
+  if (context === 'phylo') {
+    sceneW = 4000;
+    sceneH = 2000;
+    svgOffsetX = 18000;
+    svgOffsetY = 1000;
+  } else if (context === 'migration') {
+    sceneW = 3000;
+    sceneH = 1500;
+    svgOffsetX = -16000;
+    svgOffsetY = 1000;
+  }
+
+  const mapW = 120; // Smaller size for corner
+  const mapH = 120; // Force square for circular radar
+
+  const vpW = window.innerWidth;
+  const vpH = window.innerHeight;
+
+  const viewRectW = (vpW / transform.scale) * (mapW / sceneW);
+  const viewRectH = (vpH / transform.scale) * (mapH / sceneH);
+
+  const sceneX = ((vpW / 2) - transform.x) / transform.scale;
+  const sceneY = ((vpH / 2) - transform.y) / transform.scale;
+
+  const localSceneX = sceneX - 1000 - svgOffsetX;
+  const localSceneY = sceneY - svgOffsetY;
+
+  const rectX = (localSceneX / sceneW) * mapW - (viewRectW / 2);
+  const rectY = (localSceneY / sceneH) * mapH - (viewRectH / 2);
+
+  const updateFromMap = (e: React.MouseEvent | MouseEvent) => {
+    if (!mapRef.current) return;
+
+    const rect = mapRef.current.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    const clickY = e.clientY - rect.top;
+
+    const targetLocalSceneX = (clickX / mapW) * sceneW;
+    const targetLocalSceneY = (clickY / mapH) * sceneH;
+
+    const targetSvgX = targetLocalSceneX + svgOffsetX;
+    const targetSvgY = targetLocalSceneY + svgOffsetY;
+
+    // Preserve the current scale instead of forcing 1, otherwise navigating the radar drastically changes zoom
+    const targetScale = transform.scale;
+    const pixelX = (targetSvgX + 1000) * targetScale;
+    const pixelY = targetSvgY * targetScale;
+
+    const transX = (vpW / 2) - pixelX;
+    const transY = (vpH / 2) - pixelY;
+
+    onTransformChange({
+      x: transX,
+      y: transY,
+      scale: targetScale
+    });
+  };
+
+  useEffect(() => {
+    const handleMouseMove = (e: MouseEvent) => {
+      if (isDragging) updateFromMap(e);
+    };
+    const handleMouseUp = () => setIsDragging(false);
+
+    if (isDragging) {
+      window.addEventListener('mousemove', handleMouseMove);
+      window.addEventListener('mouseup', handleMouseUp);
+    }
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [isDragging, transform.scale, vpW, vpH]);
+
+  // The user requested the radar stays fixed even when the panel opens.
+  // const slideDistance = (vpW - mapW - 40);
+  const panelOpenTransform = 'translateX(0)';
+
+  return (
+    <div
+      className="minimap-ui fixed z-[95] bg-black/60 backdrop-blur-md border border-neon-cyan/50 rounded-full overflow-hidden shadow-[0_0_20px_rgba(0,240,255,0.2)] cursor-pointer hover:border-neon-cyan hover:shadow-[0_0_30px_rgba(0,240,255,0.4)] transition-all duration-300 pointer-events-auto"
+      style={{
+        width: mapW, height: mapH, bottom: '4rem', left: '2rem',
+        filter: isOpen ? 'blur(2px)' : 'none',
+        opacity: isOpen ? 0.4 : 1,
+      }}
+      ref={mapRef}
+      onMouseDown={(e) => { setIsDragging(true); updateFromMap(e); }}
+    >
+      {/* Radar sweeping line effect */}
+      <div className="absolute inset-0 rounded-full border border-neon-cyan/30 pointer-events-none animate-spin-slow" style={{ background: 'conic-gradient(from 0deg, transparent 70%, rgba(0, 240, 255, 0.2) 100%)' }} />
+      <div className="absolute inset-0 opacity-40 rounded-full" style={{ backgroundImage: 'radial-gradient(#00F0FF 1px, transparent 1px)', backgroundSize: '15px 15px' }} />
+
+      {context === 'tree' && (
+        <svg width="100%" height="100%" viewBox="-1000 0 7600 4200" preserveAspectRatio="none" className="absolute inset-0 pointer-events-none opacity-50">
+          <path d="M -500 3800 C -300 3700 -100 3600 0 3500 L 500 3200 L 1200 2800 L 1900 2400 L 2600 2000 L 3300 1600 L 4000 1200 L 4700 800 L 5400 400" fill="none" stroke="#00F0FF" strokeWidth="40" strokeLinecap="round" />
+          <path d="M 1900 2400 C 2050 2600 2150 2800 2300 2900" fill="none" stroke="#FF0055" strokeWidth="40" strokeLinecap="round" />
+          <path d="M 3300 1600 C 3450 1800 3550 1950 3700 2100" fill="none" stroke="#FF0055" strokeWidth="40" strokeLinecap="round" />
+
+          <circle cx="-500" cy="3800" r="80" fill="#A855F7" />
+          <circle cx="0" cy="3500" r="80" fill="#FFD700" />
+          <circle cx="500" cy="3200" r="80" fill="#FFF" />
+          <circle cx="1200" cy="2800" r="80" fill="#FFF" />
+          <circle cx="1900" cy="2400" r="80" fill="#FFF" />
+          <circle cx="2300" cy="2900" r="80" fill="#FF0055" />
+          <circle cx="2600" cy="2000" r="80" fill="#FFF" />
+          <circle cx="3300" cy="1600" r="80" fill="#FFF" />
+          <circle cx="3700" cy="2100" r="80" fill="#FF0055" />
+          <circle cx="4000" cy="1200" r="80" fill="#FFF" />
+          <circle cx="4700" cy="800" r="80" fill="#FFF" />
+          <circle cx="5400" cy="400" r="80" fill="#FFF" />
+        </svg>
+      )}
+
+      {context === 'phylo' && (
+        <svg width="100%" height="100%" viewBox="0 0 4000 2000" preserveAspectRatio="none" className="absolute inset-0 pointer-events-none opacity-60">
+          <path d="M 200 1600 C 1000 1600 1200 400 3800 400" fill="none" stroke="#00F0FF" strokeWidth="20" strokeLinecap="round" />
+          <path d="M 1200 1000 C 1800 1000 2200 1600 2800 1600" fill="none" stroke="#00F0FF" strokeWidth="20" strokeLinecap="round" opacity="0.5" />
+          <path d="M 1800 1300 C 2400 1300 2600 700 3200 700" fill="none" stroke="#00F0FF" strokeWidth="20" strokeLinecap="round" opacity="0.5" />
+        </svg>
+      )}
+
+      {context === 'migration' && (
+        <svg width="100%" height="100%" viewBox="0 0 3000 1500" preserveAspectRatio="none" className="absolute inset-0 pointer-events-none opacity-60">
+          <ellipse cx="600" cy="750" rx="300" ry="500" fill="rgba(0, 240, 255, 0.2)" />
+          <ellipse cx="1500" cy="650" rx="400" ry="300" fill="rgba(0, 240, 255, 0.2)" />
+          <ellipse cx="2400" cy="650" rx="400" ry="200" fill="rgba(0, 240, 255, 0.2)" />
+          <ellipse cx="2600" cy="1100" rx="300" ry="200" fill="rgba(0, 240, 255, 0.2)" />
+
+          <path d="M 1600 750 L 1400 500 L 600 400 L 700 900" fill="none" stroke="#FFD700" strokeWidth="15" strokeDasharray="20,10" />
+          <path d="M 1600 750 L 2300 650 L 2500 1100" fill="none" stroke="#00F0FF" strokeWidth="15" strokeDasharray="20,10" />
+        </svg>
+      )}
+
+      <div
+        className="absolute border-[1.5px] border-neon-gold shadow-[0_0_10px_inset_#FFD700] transition-none pointer-events-none rounded-sm"
+        style={{
+          left: rectX, top: rectY,
+          width: Math.max(viewRectW, 8),
+          height: Math.max(viewRectH, 8),
+          backgroundColor: 'rgba(255, 215, 0, 0.15)'
+        }}
+      />
+    </div>
+  );
+}

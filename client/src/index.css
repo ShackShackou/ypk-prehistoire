@@ -1,0 +1,316 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: #030816;
+  --color-foreground: #E2E8F0;
+
+  --color-neon-cyan: #00F0FF;
+  --color-neon-red: #FF0055;
+  --color-neon-gold: #FFD700;
+  --color-panel-glass: rgba(6, 15, 30, 0.85);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Montserrat', sans-serif;
+  --font-fx: 'Impact', sans-serif;
+}
+
+@layer base {
+
+  body,
+  html {
+    @apply m-0 p-0 w-screen h-screen overflow-hidden select-none font-sans text-foreground;
+    background: linear-gradient(135deg, #02050f, #0B192C, #02050f);
+    background-size: 200% 200%;
+    animation: bgShift 20s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes bgShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+@layer components {
+  .nav-btn {
+    @apply bg-neon-cyan/5 border border-neon-cyan text-neon-cyan px-4 py-2 rounded-full cursor-pointer backdrop-blur-sm transition-all duration-300 font-semibold text-xs shadow-[0_0_10px_#00F0FF1A];
+  }
+
+  .nav-btn:hover {
+    @apply bg-neon-cyan text-black shadow-[0_0_20px_#00F0FF] -translate-y-0.5;
+  }
+
+  .content-html {
+    @apply text-base leading-relaxed text-slate-300 text-justify;
+  }
+
+  .content-html p {
+    @apply mt-0;
+  }
+
+  .content-html ul {
+    @apply pl-5 mt-5 border-l-4 border-neon-cyan ml-1 bg-neon-cyan/5 p-4 rounded-r-lg;
+  }
+
+  .content-html li {
+    @apply mb-3;
+  }
+
+  .content-html b {
+    @apply text-neon-cyan font-semibold;
+  }
+}
+
+/* SVG Engine Styles */
+.branch-bg {
+  stroke: rgba(0, 240, 255, 0.08);
+  stroke-width: 8;
+  fill: none;
+  stroke-linecap: round;
+  transition: all 0.8s ease;
+}
+
+.branch-active {
+  stroke: rgba(0, 240, 255, 0.12);
+  stroke-width: 7;
+  fill: none;
+  stroke-linecap: round;
+  filter: none;
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  transition: stroke-dashoffset 1.5s ease-in-out, all 0.8s ease;
+}
+
+.branch-dead {
+  stroke: rgba(255, 0, 85, 0.12);
+  stroke-width: 7;
+  fill: none;
+  stroke-linecap: round;
+  filter: none;
+  stroke-dasharray: 3000;
+  stroke-dashoffset: 3000;
+  transition: stroke-dashoffset 1.5s ease-in-out, all 0.8s ease;
+}
+
+.drawn {
+  stroke-dashoffset: 0 !important;
+}
+
+.branch-energy {
+  stroke: #8BF8FF;
+  stroke-width: 6;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  filter:
+    drop-shadow(0 0 6px rgba(139, 248, 255, 0.95))
+    drop-shadow(0 0 18px rgba(0, 240, 255, 0.6));
+  pointer-events: none;
+}
+
+.dead-energy {
+  stroke: #ff7f9f;
+  filter: drop-shadow(0 0 8px rgba(255, 0, 85, 0.75));
+}
+
+.drawn-energy {
+  opacity: 1;
+}
+
+.node-group {
+  opacity: 0.6;
+  transition: opacity 0.6s ease;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.node-group.unlocked {
+  opacity: 1;
+}
+
+.node-core,
+.node-ring {
+  transition: all 0.6s ease;
+  transform: scale(0.65);
+  transform-origin: center center;
+  transform-box: fill-box;
+}
+
+.node-group:hover .node-core,
+.node-group:hover .node-ring {
+  transform: scale(0.85);
+}
+
+.node-group:hover .node-core {
+  fill: var(--color-neon-cyan);
+}
+
+.node-group.is-dead:hover .node-core {
+  fill: var(--color-neon-red);
+}
+
+.node-ring {
+  fill: none;
+  stroke-width: 1;
+  opacity: 0.15;
+  transition: all 0.3s;
+}
+
+.node-group.active-now {
+  z-index: 100;
+}
+
+.node-group.active-now .node-ring {
+  stroke-width: 1;
+  stroke: rgba(255, 255, 255, 0.1);
+  transform: scale(1);
+}
+
+.node-group.active-now .node-core {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.15);
+  transform: scale(1);
+}
+
+.node-group.active-now .node-title-svg {
+  fill: var(--color-neon-gold);
+  font-size: 26px;
+  transform: translateY(30px);
+  opacity: 0.8;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.8));
+}
+
+/* ─── Diorama 3D Pop-out Effect ─── */
+.node-group:not(#node-0)>g {
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-origin: center center;
+  transform-box: fill-box;
+}
+
+.node-group:not(#node-0).active-now>g {
+  transform: scale(1.6) translateY(-40px);
+}
+
+.node-title-svg {
+  fill: #FFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 26px;
+  text-anchor: middle;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.fx-text {
+  font-family: 'Impact', sans-serif;
+  font-size: 32px;
+  font-style: italic;
+}
+
+.char-idle {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes robotRunBounce {
+  0% {
+    transform: translateY(0) scaleY(1);
+  }
+  100% {
+    transform: translateY(-4px) scaleY(1.05); /* Even smaller bounce */
+  }
+}
+
+@keyframes robotTurbulence {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+.robot-flying-turbulence {
+  animation: robotTurbulence 2.5s ease-in-out infinite;
+}
+
+/* Time Warp Flash Transition */
+.warp-flash {
+  background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6) 0%, rgba(0, 240, 255, 0.15) 40%, transparent 70%);
+  animation: warpAnim 0.6s ease-out forwards;
+}
+
+@keyframes warpAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* Custom Scrollbar for Info Panel */
+.info-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.info-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-neon-cyan);
+  border-radius: 4px;
+}
+
+/* ─── Cinematic Scene Focus — NO blur/fade on non-active nodes ─── */
+#tree-canvas>rect {
+  transition: all 0.8s ease;
+}
+
+#tree-canvas.scene-focused>rect,
+#tree-canvas.scene-focused #paths-bg,
+#tree-canvas.scene-focused #paths-fg,
+#tree-canvas.scene-focused .node-group:not(.active-now) {
+  /* Disabled: scenes stay visible during travel */
+}
+
+#tree-canvas.scene-focused .node-group.active-now {
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.6));
+}
+
+#tree-canvas.scene-focused .node-group.active-now * {
+  filter: none;
+}
+
+#tree-canvas.scene-focused .node-group.active-now>circle:first-child,
+#tree-canvas.scene-focused .node-group.active-now .node-core,
+#tree-canvas.scene-focused .node-group.active-now .node-ring,
+#tree-canvas.scene-focused .node-group.active-now .node-title-svg {
+  opacity: 0 !important;
+  pointer-events: none;
+  transition: opacity 1s ease-in-out;
+}
+
+.node-group>circle:first-child {
+  transition: opacity 1s ease-in-out;
+}

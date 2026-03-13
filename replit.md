@@ -1,0 +1,67 @@
+# YPK Préhistoire — Evolution Tree
+
+## Description
+Outil de présentation interactif couvrant la période préhistorique complète — du Big Bang à la révolution néolithique. Arbre d'évolution SVG/React animé en 2D avec navigation panoramique.
+
+## Architecture
+- **Stack**: Express + Vite + React + TypeScript + GSAP + Tailwind CSS
+- **Data**: Données statiques dans `client/src/data/evolutionData.ts` — pas de base de données nécessaire
+- **Layout**: 3 panneaux — Présentateur (gauche), Arbre SVG navigable (centre), InfoPanel (droite)
+
+## Design
+- **Thème**: "Dark Future" sci-fi — cyan néon #00F0FF, rouge néon #FF0055, or #FFD700, fond sombre #030816
+- **SVG Canvas**: viewBox "-1500 0 14000 4200", disposition diagonale ascendante (bas-gauche → haut-droite)
+- **Nœuds morts**: Paranthrope (nœud 3) et Néandertal (nœud 5/8), branches descendantes
+
+## Composants clés
+- `client/src/components/EvolutionTree.tsx` — Arbre SVG principal avec animations GSAP et robot voyageur
+- `client/src/data/evolutionData.ts` — Données des étapes (coordonnées, contenu, notes)
+- `client/src/pages/Home.tsx` — Page principale, gestion caméra, raccourcis clavier
+- `client/src/components/InfoPanel.tsx` — Panneau droit avec détails de chaque étape
+- `client/src/components/MiniMap.tsx` — Minimap radar (bas-droite)
+- `client/src/components/PresenterDesk.tsx` — Notes présentateur (gauche)
+- `client/src/components/EasterEggs.tsx` — Toasty et Raptorize
+- `client/src/components/Badges.tsx` — Badges/achievements + barre XP
+- `client/src/components/Quiz.tsx` — Quiz interactif modal
+- `client/src/components/ParticlesBackground.tsx` — Particules ambiantes par période
+- `client/src/lib/soundEngine.ts` — Moteur son Web Audio API
+- `client/src/utils/travelMath.ts` — Maths caméra et voyage du robot
+
+## Coordonnées des nœuds SVG
+Toutes les coordonnées sont cohérentes entre evolutionData.ts et EvolutionTree.tsx :
+- Node 0 (Big Bang): x=-1600, y=3800
+- Node 1 (Système Solaire): x=0, y=3500
+- Node 2 (Théia): x=1600, y=3200
+- Node 3 (Paranthrope): x=3840, y=2800
+- Node 4 (Premiers hominidés): x=6080, y=2400
+- Node 5 (Néandertal dead-end): x=7360, y=2900
+- Node 6: x=8320, y=2000
+- Node 7: x=10560, y=1600
+- Node 8 (dead-end): x=11840, y=2100
+- Node 9: x=12800, y=1200
+
+## Formule Caméra
+`pixelX = (svgX + 1500) * scale` — le viewBox commence à x=-1500, donc l'offset est +1500.
+`transX = vpW/2 - pixelX` pour centrer le nœud à l'écran.
+TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
+
+## Raccourcis clavier
+- Flèche Droite/Espace = étape suivante
+- Flèche Gauche = étape précédente
+- Échap = vue globale
+- H = masquer/afficher panneau info
+- F = plein écran
+- 0-9 = aller directement à une étape
+
+## Easter Eggs
+- Toasty! sur clic Théia (glisse depuis droite, 2.5s après explosion)
+- Raptorize sur Néandertal (raptor traverse l'écran)
+
+## Commandes
+- `npm run dev` — démarrage développement (Express + Vite, port 5000)
+- `npm run build` — build production
+- `npm start` — démarrage production
+
+## Fix appliqués
+- **Bug tremblement robot (Bug 3)** : Séparation du `transform: rotate(76deg)` et de `animation: robotRunBounce` en deux éléments `<g>` imbriqués distincts. Avant, les deux modifiaient `transform` sur le même élément, causant un conflit CSS qui produisait un tremblement visible.
+- **Bug 1 (caméra)** et **Bug 2 (robot dans le vide)** : Coordonnées déjà cohérentes dans cette version clean.
