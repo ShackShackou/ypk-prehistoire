@@ -1,11 +1,9 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import gsap from "gsap";
 import ParticlesBackground from "../components/ParticlesBackground";
 import Cursor from "../components/Cursor";
 import InfoPanel from "../components/InfoPanel";
 import EvolutionTree from "../components/EvolutionTree";
 import Timeline from "../components/Timeline";
-import PresenterDesk from "../components/PresenterDesk";
 import EasterEggs from "../components/EasterEggs";
 import Badges from "../components/Badges";
 import Quiz from "../components/Quiz";
@@ -17,8 +15,7 @@ import TreeNav from "../components/TreeNav";
 import BipediePanel from "../components/BipediePanel";
 import ClimatePanel from "../components/ClimatePanel";
 import LifestylePanel from "../components/LifestylePanel";
-import { ChatOverlay } from "../components/ChatOverlay"; // Added ChatOverlay import
-import { RobotCompanion } from "../components/RobotCompanion";
+import { ChatOverlay } from "../components/ChatOverlay";
 import { SubStepRoller } from "../components/SubStepRoller";
 import { stepsData } from "../data/evolutionData";
 import { soundEngine } from "../lib/soundEngine";
@@ -54,22 +51,6 @@ export default function Home() {
   const [isTransitioning, setIsTransitioning] = useState(false);
 
   const [transform, setTransform] = useState({ x: 0, y: 0, scale: 1 });
-
-  /* Disabled sounds for performance (User Request)
-  useEffect(() => {
-    const initAudio = () => {
-      soundEngine.init();
-      window.removeEventListener('click', initAudio);
-      window.removeEventListener('keydown', initAudio);
-    };
-    window.addEventListener('click', initAudio);
-    window.addEventListener('keydown', initAudio);
-    return () => {
-      window.removeEventListener('click', initAudio);
-      window.removeEventListener('keydown', initAudio);
-    };
-  }, []);
-  */
 
   const updateCamera = (
     x: number,
@@ -304,12 +285,6 @@ export default function Home() {
     return () => window.removeEventListener('resize', handleResize);
   }, [started, currentStep, subStepMode]);
 
-  // Camera recenter on panel open/close has been REMOVED as per user request
-  // so the scene remains still when the info panel opens.
-  useEffect(() => {
-    // We only want to log or trigger minor state here if needed, but DO NOT update camera.
-  }, [panelOpen]);
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (quizOpen) return;
@@ -336,11 +311,6 @@ export default function Home() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [currentStep, panelOpen, panelHidden, quizOpen]);
 
-  // Removed camera update depending on panelHidden/panelOpen.
-  useEffect(() => {
-    // Kept empty to respect constraint: no scene shift.
-  }, [panelHidden, panelOpen]);
-
   useEffect(() => {
     // Play Toasty when the compact Theia impact has settled into the orbit tableau.
     if (currentStep === 2 && !isGlobalView) {
@@ -365,7 +335,7 @@ export default function Home() {
           }}
         />
       )}
-      <style>{`@keyframes uiFadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }`}</style>
+
 
       {warpFlash && (
         <div className="fixed inset-0 z-[200] pointer-events-none warp-flash" />

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback, useMemo } from "react";
 
 interface MiniMapProps {
   transform: { x: number, y: number, scale: number };
@@ -9,33 +9,35 @@ interface MiniMapProps {
 export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMapProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const [isDragging, setIsDragging] = useState(false);
+  const [vpSize, setVpSize] = useState({ w: window.innerWidth, h: window.innerHeight });
 
-  let context = 'tree';
-  if (transform.x < -3000) context = 'phylo';
-  else if (transform.x > 3000) context = 'migration';
+  useEffect(() => {
+    const handleResize = () => {
+      setVpSize({ w: window.innerWidth, h: window.innerHeight });
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
-  let sceneW = 7600;
-  let sceneH = 4200;
-  let svgOffsetX = -1000;
-  let svgOffsetY = 0;
+  const { context, sceneW, sceneH, svgOffsetX, svgOffsetY } = useMemo(() => {
+    let ctx = 'tree';
+    if (transform.x < -3000) ctx = 'phylo';
+    else if (transform.x > 3000) ctx = 'migration';
 
-  if (context === 'phylo') {
-    sceneW = 4000;
-    sceneH = 2000;
-    svgOffsetX = 18000;
-    svgOffsetY = 1000;
-  } else if (context === 'migration') {
-    sceneW = 3000;
-    sceneH = 1500;
-    svgOffsetX = -16000;
-    svgOffsetY = 1000;
-  }
+    const configs: Record<string, { sceneW: number; sceneH: number; svgOffsetX: number; svgOffsetY: number }> = {
+      tree: { sceneW: 7600, sceneH: 4200, svgOffsetX: -1000, svgOffsetY: 0 },
+      phylo: { sceneW: 4000, sceneH: 2000, svgOffsetX: 18000, svgOffsetY: 1000 },
+      migration: { sceneW: 3000, sceneH: 1500, svgOffsetX: -16000, svgOffsetY: 1000 },
+    };
 
-  const mapW = 120; // Smaller size for corner
-  const mapH = 120; // Force square for circular radar
+    return { context: ctx, ...configs[ctx] };
+  }, [transform.x]);
 
-  const vpW = window.innerWidth;
-  const vpH = window.innerHeight;
+  const mapW = 120;
+  const mapH = 120;
+
+  const vpW = vpSize.w;
+  const vpH = vpSize.h;
 
   const viewRectW = (vpW / transform.scale) * (mapW / sceneW);
   const viewRectH = (vpH / transform.scale) * (mapH / sceneH);
@@ -49,7 +51,7 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
   const rectX = (localSceneX / sceneW) * mapW - (viewRectW / 2);
   const rectY = (localSceneY / sceneH) * mapH - (viewRectH / 2);
 
-  const updateFromMap = (e: React.MouseEvent | MouseEvent) => {
+  const updateFromMap = useCallback((e: React.MouseEvent | MouseEvent) => {
     if (!mapRef.current) return;
 
     const rect = mapRef.current.getBoundingClientRect();
@@ -62,7 +64,6 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
     const targetSvgX = targetLocalSceneX + svgOffsetX;
     const targetSvgY = targetLocalSceneY + svgOffsetY;
 
-    // Preserve the current scale instead of forcing 1, otherwise navigating the radar drastically changes zoom
     const targetScale = transform.scale;
     const pixelX = (targetSvgX + 1000) * targetScale;
     const pixelY = targetSvgY * targetScale;
@@ -75,27 +76,20 @@ export default function MiniMap({ transform, onTransformChange, isOpen }: MiniMa
       y: transY,
       scale: targetScale
     });
-  };
+  }, [sceneW, sceneH, svgOffsetX, svgOffsetY, transform.scale, vpW, vpH, onTransformChange]);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      if (isDragging) updateFromMap(e);
-    };
+    if (!isDragging) return;
+    const handleMouseMove = (e: MouseEvent) => updateFromMap(e);
     const handleMouseUp = () => setIsDragging(false);
 
-    if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
-    }
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseup', handleMouseUp);
     };
-  }, [isDragging, transform.scale, vpW, vpH]);
-
-  // The user requested the radar stays fixed even when the panel opens.
-  // const slideDistance = (vpW - mapW - 40);
-  const panelOpenTransform = 'translateX(0)';
+  }, [isDragging, updateFromMap]);
 
   return (
     <div

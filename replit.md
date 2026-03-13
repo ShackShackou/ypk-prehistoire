@@ -65,3 +65,11 @@ TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
 ## Fix appliqués
 - **Bug tremblement robot (Bug 3)** : Séparation du `transform: rotate(76deg)` et de `animation: robotRunBounce` en deux éléments `<g>` imbriqués distincts. Avant, les deux modifiaient `transform` sur le même élément, causant un conflit CSS qui produisait un tremblement visible.
 - **Bug 1 (caméra)** et **Bug 2 (robot dans le vide)** : Coordonnées déjà cohérentes dans cette version clean.
+
+## Améliorations techniques (sans changement visuel/UX)
+- **Fuites mémoire corrigées** : TypeWriter (InfoPanel) — ajout cleanup requestAnimationFrame + setTimeout ; EvolutionTree — nettoyage GSAP tweens et timeouts wheel/sync au démontage.
+- **Layout thrashing corrigé** : MiniMap — remplacement de `window.innerWidth/Height` appelés directement dans le render par un state + listener resize.
+- **Code mort supprimé** : useEffects vides (Home.tsx), code audio commenté, imports inutilisés (gsap, PresenterDesk, RobotCompanion), variable `panelOpenTransform` inutilisée (MiniMap).
+- **Keyframes déplacés** : `@keyframes uiFadeIn` retiré d'un tag `<style>` inline JSX → placé dans index.css.
+- **TypeScript renforcé** : `any[]` → `Particle[]` dans ParticlesBackground.
+- **React performance** : `useMemo` pour la config contexte MiniMap, `useCallback` pour updateFromMap.

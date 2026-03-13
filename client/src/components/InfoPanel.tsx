@@ -16,37 +16,36 @@ const TypeWriter = ({ content, speed = 2, resetKey }: { content: string, speed?:
   const [isTyping, setIsTyping] = useState(true);
 
   useEffect(() => {
-    // Reset state when content changes
     setDisplayedContent("");
     setIsTyping(true);
 
-    // Quick parse to avoid typing HTML tags character by character
-    // We'll just type normally if it's too complex or fast-forward
     const typeSpeed = speed;
     let i = 0;
+    let rafId = 0;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    let cancelled = false;
 
-    // To make it look good for HTML content, we're actually going to type chunk by chunk
-    // or fast forward the HTML tags
     const typeNext = () => {
+      if (cancelled) return;
       if (i < content.length) {
-        // Skip through HTML tags instantly
         if (content[i] === '<') {
-          let tagEnd = content.indexOf('>', i);
+          const tagEnd = content.indexOf('>', i);
           if (tagEnd !== -1) {
             i = tagEnd + 1;
           } else {
             i++;
           }
         } else {
-          i += 3; // Type 3 chars at a time for speed (presenter mode)
+          i += 3;
         }
 
         if (i > content.length) i = content.length;
         setDisplayedContent(content.substring(0, i));
 
         if (i < content.length) {
-          requestAnimationFrame(() => {
-            setTimeout(typeNext, typeSpeed);
+          rafId = requestAnimationFrame(() => {
+            if (cancelled) return;
+            timerId = setTimeout(typeNext, typeSpeed);
           });
         } else {
           setIsTyping(false);
@@ -57,6 +56,12 @@ const TypeWriter = ({ content, speed = 2, resetKey }: { content: string, speed?:
     };
 
     typeNext();
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (timerId !== null) clearTimeout(timerId);
+    };
   }, [content, resetKey]);
 
   return (

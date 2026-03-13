@@ -251,7 +251,6 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
     }
   }, [transform]);
 
-  // Initial setup on mount
   useEffect(() => {
     if (svgRef.current) {
       gsap.set(svgRef.current, {
@@ -261,6 +260,12 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
         transformOrigin: "0 0"
       });
     }
+    return () => {
+      if (wheelTimeout.current) clearTimeout(wheelTimeout.current);
+      if (wheelSyncTimeout.current) clearTimeout(wheelSyncTimeout.current);
+      if (speedTlRef.current) speedTlRef.current.kill();
+      if (svgRef.current) gsap.killTweensOf(svgRef.current);
+    };
   }, []);
 
   const getPathId = (fromIdx: number, toIdx: number) => {

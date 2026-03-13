@@ -32,7 +32,7 @@ export default function ParticlesBackground({ currentStep }: { currentStep: numb
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let particlesArray: any[] = [];
+    let particlesArray: Particle[] = [];
 
     const resizeP = () => {
       canvas.width = window.innerWidth;
