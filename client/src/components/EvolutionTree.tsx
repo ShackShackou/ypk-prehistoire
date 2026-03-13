@@ -133,7 +133,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
     edgePoint.x = cx + radius;
     edgePoint.y = cy;
     const edge = edgePoint.matrixTransform(matrix);
-    const transformedRadius = Math.hypot(edge.x - viewportCenter.x, edge.y - viewportCenter.y) + 28;
+    const transformedRadius = Math.hypot(edge.x - viewportCenter.x, edge.y - viewportCenter.y) + 80;
 
     const center = { x: viewportCenter.x - TREE_VIEWBOX_X_OFFSET, y: viewportCenter.y };
 
