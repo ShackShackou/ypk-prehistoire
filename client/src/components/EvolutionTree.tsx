@@ -363,10 +363,10 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           const hideProgressRatio = getTravelMarkerTimelineProgress(markers.hide, markers);
           const preTravelProgress = Math.max(0, Math.min(1, revealProgressRatio + 0.012));
           const progressState = { value: preTravelProgress };
-          const focusBlendStart = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.42);
-          const focusBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.88);
-          const scaleBlendStart = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.16);
-          const scaleBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.82);
+          const focusBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.55);
+          const focusBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.70);
+          const scaleBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.65);
+          const scaleBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.75);
           const approachBrakeStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.9);
           const sourceStep = stepsData[fromIdx];
           const sourceFocusPoint = sourceStep
