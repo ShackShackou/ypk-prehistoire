@@ -30,6 +30,7 @@ import {
   TRAVEL_ROBOT_SCALE,
   TRAVEL_SPEEDLINES_DELAY_RATIO,
   TRAVEL_PATH_EDGE_PADDING,
+  TREE_VIEWBOX_X_OFFSET,
 } from "../utils/travelMath";
 
 interface EvolutionTreeProps {
@@ -126,13 +127,15 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
     svgPoint.x = cx;
     svgPoint.y = cy;
-    const center = svgPoint.matrixTransform(matrix);
+    const viewportCenter = svgPoint.matrixTransform(matrix);
 
     const edgePoint = svgRef.current.createSVGPoint();
     edgePoint.x = cx + radius;
     edgePoint.y = cy;
     const edge = edgePoint.matrixTransform(matrix);
-    const transformedRadius = Math.hypot(edge.x - center.x, edge.y - center.y) + 28;
+    const transformedRadius = Math.hypot(edge.x - viewportCenter.x, edge.y - viewportCenter.y) + 28;
+
+    const center = { x: viewportCenter.x - TREE_VIEWBOX_X_OFFSET, y: viewportCenter.y };
 
     return { center, transformedRadius };
   }, []);
