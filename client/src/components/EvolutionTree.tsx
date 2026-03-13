@@ -363,11 +363,11 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           const hideProgressRatio = getTravelMarkerTimelineProgress(markers.hide, markers);
           const preTravelProgress = Math.max(0, Math.min(1, revealProgressRatio + 0.012));
           const progressState = { value: preTravelProgress };
-          const focusBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.55);
-          const focusBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.70);
-          const scaleBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.65);
-          const scaleBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.75);
-          const approachBrakeStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.9);
+          const focusBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.70);
+          const focusBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.85);
+          const scaleBlendStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.75);
+          const scaleBlendEnd = getTravelAnimationProgressBetweenMarkers(markers.hide, markers.settle, markers, 0.85);
+          const approachBrakeStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.85);
           const sourceStep = stepsData[fromIdx];
           const sourceFocusPoint = sourceStep
             ? { x: sourceStep.x, y: sourceStep.y }
@@ -392,7 +392,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           const renderTravelFrame = (progress: number) => {
             const clampedProgress = Math.max(0, Math.min(1, progress));
-            const motionProgress = getTravelBrakedProgress(clampedProgress, approachBrakeStart, hideProgressRatio, 0.42);
+            const motionProgress = getTravelBrakedProgress(clampedProgress, approachBrakeStart, hideProgressRatio, 0.15);
             const pointProgress = getTravelPointProgress(markers.spawn, markers.settle, motionProgress);
             const phaseState = getTravelPhaseState(pointProgress, markers);
             const point = pathEl.getPointAtLength(pathLength * pointProgress);
@@ -469,7 +469,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
             value: 1,
             duration: TRAVEL_DURATION,
             delay: PRE_ZOOM_DURATION,
-            ease: "none",
+            ease: "power1.inOut",
             onUpdate: () => {
               if (cancelled) return;
               applyTransformDirect(renderTravelFrame(progressState.value));

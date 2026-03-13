@@ -222,7 +222,7 @@ export function getTravelPhaseState(progress: number, markers: TravelPhaseMarker
 }
 
 const FADE_IN_RANGE = 0.12;
-const FADE_OUT_RANGE = 0.25;
+const FADE_OUT_RANGE = 0.15;
 
 function smoothFade(t: number): number {
   return t * t * (3 - 2 * t);
