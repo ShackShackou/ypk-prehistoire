@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { soundEngine } from "../lib/soundEngine";
 import { EvolutionStep } from "../data/evolutionData";
+import { usePerformance } from "../contexts/PerformanceContext";
 
 interface SubStepRollerProps {
   step: EvolutionStep;
@@ -29,6 +30,7 @@ const MOMENTUM_DECAY = 0.955;
 const MOMENTUM_STOP = 0.1;
 
 export const SubStepRoller: React.FC<SubStepRollerProps> = ({ step, subStepIndex, setSubStepIndex }) => {
+  const { isLite } = usePerformance();
   const [dragY, setDragY] = useState(0);
   const [expandedArticle, setExpandedArticle] = useState<number | null>(null);
 
@@ -337,6 +339,7 @@ export const SubStepRoller: React.FC<SubStepRollerProps> = ({ step, subStepIndex
                 const translateZ = Math.max(-260, 160 - Math.abs(normalized) * 78);
                 const scale = Math.max(0.62, 1 - distance / 1450);
                 const opacity = Math.max(0.12, 1 - distance / 860);
+                const blurPx = isLite ? 0 : Math.min(Math.abs(normalized) * 1.8, 8);
                 const isActive = index === selectedIndex;
                 const expandedThis = expandedArticle === index && isActive;
 
@@ -348,6 +351,7 @@ export const SubStepRoller: React.FC<SubStepRollerProps> = ({ step, subStepIndex
                       height: ITEM_HEIGHT,
                       transform: `rotateX(${rotateX}deg) translateZ(${translateZ}px) scale(${scale})`,
                       opacity,
+                      filter: blurPx > 0.1 ? `blur(${blurPx}px)` : undefined,
                       transformStyle: "preserve-3d",
                     }}
                   >
