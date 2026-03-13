@@ -232,17 +232,20 @@ export function getTravelRobotOpacity(progress: number, markers: TravelPhaseMark
   const p = clamp(progress, 0, 1);
   const { reveal, hide } = markers;
 
-  if (p <= reveal) return 0;
-  if (p >= hide) return 0;
+  const visMin = Math.min(reveal, hide);
+  const visMax = Math.max(reveal, hide);
 
-  const fadeInEnd = reveal + FADE_IN_RANGE;
-  if (p < fadeInEnd) {
-    return smoothFade(clamp((p - reveal) / FADE_IN_RANGE, 0, 1));
+  if (p <= visMin || p >= visMax) return 0;
+
+  const distFromEntry = Math.abs(p - reveal);
+  const distFromExit = Math.abs(p - hide);
+
+  if (distFromEntry < FADE_IN_RANGE) {
+    return smoothFade(clamp(distFromEntry / FADE_IN_RANGE, 0, 1));
   }
 
-  const fadeOutStart = hide - FADE_OUT_RANGE;
-  if (p > fadeOutStart) {
-    return smoothFade(clamp((hide - p) / FADE_OUT_RANGE, 0, 1));
+  if (distFromExit < FADE_OUT_RANGE) {
+    return smoothFade(clamp(distFromExit / FADE_OUT_RANGE, 0, 1));
   }
 
   return 1;
