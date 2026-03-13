@@ -14,13 +14,12 @@ import CreditsScreen from "../components/CreditsScreen";
 import TreeNav from "../components/TreeNav";
 import BipediePanel from "../components/BipediePanel";
 import ClimatePanel from "../components/ClimatePanel";
-import LifestylePanel from "../components/LifestylePanel";
 import { ChatOverlay } from "../components/ChatOverlay";
 import { SubStepRoller } from "../components/SubStepRoller";
 import { stepsData } from "../data/evolutionData";
 import { soundEngine } from "../lib/soundEngine";
 import { CLOSE_VIEW_SCALE, STEP_SCENE_FOCUS_OFFSET_X, STEP_SCENE_FOCUS_OFFSET_Y } from "../utils/travelMath";
-import { BookOpen, TreePine, Map, Music, Plus, Award, X, Trophy, Home as HomeIcon, Footprints, ThermometerSun, Utensils, Gamepad2 } from "lucide-react";
+import { BookOpen, TreePine, Map, Music, Plus, Award, X, Trophy, Home as HomeIcon, Footprints, ThermometerSun, Gamepad2 } from "lucide-react";
 
 export default function Home() {
   const [started, setStarted] = useState(false);
@@ -45,7 +44,6 @@ export default function Home() {
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [bipedieOpen, setBipedieOpen] = useState(false);
   const [climateOpen, setClimateOpen] = useState(false);
-  const [lifestyleOpen, setLifestyleOpen] = useState(false);
   const [treeNavOpen, setTreeNavOpen] = useState(false);
   const [trophyListOpen, setTrophyListOpen] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
@@ -576,20 +574,6 @@ export default function Home() {
 
 
 
-      {/* === LIFESTYLE PANEL BUTTON (Accessible during Sapiens & Neolithic, e.g. step 9+) === */}
-      {bigBangDone && currentStep >= 9 && !lifestyleOpen && (
-        <div className="fixed top-24 left-1/2 -translate-x-1/2 z-[120] flex justify-center pointer-events-none" style={{ animation: 'uiFadeIn 1s ease forwards' }}>
-          <button
-            onClick={() => { soundEngine.playClick(); setLifestyleOpen(true); }}
-            onMouseEnter={() => soundEngine.playHover()}
-            className="pointer-events-auto bg-purple-900/40 backdrop-blur-md border border-purple-400 text-purple-50 px-5 py-2.5 rounded-full flex items-center gap-3 hover:bg-purple-800/60 hover:scale-105 transition-all duration-300 shadow-[0_0_15px_rgba(168,85,247,0.3)]"
-          >
-            <Utensils className="text-purple-400" size={20} />
-            <span className="font-bold tracking-widest text-sm uppercase">Mode de Vie & Symboles</span>
-          </button>
-        </div>
-      )}
-
       {/* === SPATIAL UI NAVIGATION BUTTONS === */}
       {bigBangDone && <div className="fixed top-8 z-[100] flex flex-row gap-2" style={{
         right: '32px', // Stay anchored top right
@@ -768,11 +752,6 @@ export default function Home() {
       <ClimatePanel
         isOpen={climateOpen}
         onClose={() => setClimateOpen(false)}
-      />
-
-      <LifestylePanel
-        isOpen={lifestyleOpen}
-        onClose={() => setLifestyleOpen(false)}
       />
 
       {treeNavOpen && (
