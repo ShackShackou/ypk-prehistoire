@@ -1,6 +1,7 @@
 import { EvolutionStep } from "../data/evolutionData";
 import { RobotCompanion } from "./RobotCompanion";
 import { motion } from "framer-motion";
+import { usePerformance } from "../contexts/PerformanceContext";
 
 interface TimelineProps {
   stepsData: EvolutionStep[];
@@ -10,20 +11,21 @@ interface TimelineProps {
 }
 
 export default function Timeline({ stepsData, currentStep, onStepClick, panelOpen }: TimelineProps) {
+  const { isLite } = usePerformance();
   return (
-    <div className="fixed bottom-0 left-0 w-full h-16 bg-gradient-to-t from-[#02050f] to-transparent flex items-end justify-center pb-4 z-[90] pointer-events-none transition-all duration-500" style={{ filter: panelOpen ? 'blur(4px)' : 'none', opacity: panelOpen ? 0.6 : 1 }}>
+    <div className="fixed bottom-0 left-0 w-full h-16 bg-gradient-to-t from-[#02050f] to-transparent flex items-end justify-center pb-4 z-[90] pointer-events-none transition-all duration-500" style={{ filter: (!isLite && panelOpen) ? 'blur(4px)' : 'none', opacity: panelOpen ? 0.6 : 1 }}>
       <div className="flex items-center gap-1 w-full max-w-5xl px-8 pointer-events-auto">
         {stepsData.map((step, index) => {
           const isActive = index === currentStep;
           const isPast = index < currentStep;
           const distance = currentStep >= 0 ? Math.abs(index - currentStep) : 0;
-          const blurAmount = Math.min(distance * 0.8, 4);
+          const blurAmount = isLite ? 0 : Math.min(distance * 0.8, 4);
           const distanceOpacity = Math.max(1 - distance * 0.08, 0.5);
 
           return (
             <div key={step.id} className="flex items-center flex-1 last:flex-none group cursor-none" onClick={() => onStepClick(index)}
               style={{
-                filter: distance > 0 ? `blur(${blurAmount}px)` : 'none',
+                filter: (!isLite && distance > 0) ? `blur(${blurAmount}px)` : 'none',
                 opacity: distanceOpacity,
                 transition: 'filter 0.5s ease, opacity 0.5s ease',
               }}

@@ -88,18 +88,18 @@ test("default close focus centers the active Big Bang node instead of pinning it
 test("getTravelMotionRange trims both ends of the path", () => {
   const range = getTravelMotionRange(1000, TRAVEL_PATH_EDGE_PADDING, false);
 
-  assert.equal(range.start, 0.165);
-  assert.equal(range.end, 0.835);
+  assert.equal(range.start, 0.08);
+  assert.equal(range.end, 0.92);
   assert.equal(getTravelPointProgress(range.start, range.end, 0.5), 0.5);
 });
 
 test("getTravelMotionRange flips correctly for reverse travel", () => {
   const range = getTravelMotionRange(1000, TRAVEL_PATH_EDGE_PADDING, true);
 
-  assert.equal(range.start, 0.835);
-  assert.equal(range.end, 0.165);
-  assert.equal(getTravelPointProgress(range.start, range.end, 0), 0.835);
-  assert.ok(Math.abs(getTravelPointProgress(range.start, range.end, 1) - 0.165) < 1e-9);
+  assert.equal(range.start, 0.92);
+  assert.equal(range.end, 0.08);
+  assert.equal(getTravelPointProgress(range.start, range.end, 0), 0.92);
+  assert.ok(Math.abs(getTravelPointProgress(range.start, range.end, 1) - 0.08) < 1e-9);
 });
 
 test("getTravelPhaseMarkers reserves hidden departure and arrival zones around the visible run", () => {
@@ -112,11 +112,11 @@ test("getTravelPhaseMarkers reserves hidden departure and arrival zones around t
   );
 
   assert.deepEqual(markers, {
-    spawn: 0.096,
-    reveal: 0.165,
-    speedlines: 0.23199999999999998,
-    hide: 0.835,
-    settle: 0.904,
+    spawn: 0.04,
+    reveal: 0.08,
+    speedlines: 0.08 + (0.92 - 0.08) * 0.1,
+    hide: 0.92,
+    settle: 0.96,
   });
 });
 
@@ -130,11 +130,11 @@ test("getTravelPhaseMarkers flips correctly for reverse travel", () => {
   );
 
   assert.deepEqual(markers, {
-    spawn: 0.904,
-    reveal: 0.835,
-    speedlines: 0.768,
-    hide: 0.165,
-    settle: 0.096,
+    spawn: 0.96,
+    reveal: 0.92,
+    speedlines: 0.92 - (0.92 - 0.08) * 0.1,
+    hide: 0.08,
+    settle: 0.04,
   });
 });
 
@@ -147,31 +147,31 @@ test("getTravelPhaseState delays speedlines until after reveal and blocks dezoom
     TRAVEL_SPEEDLINES_DELAY_RATIO,
   );
 
-  assert.deepEqual(getTravelPhaseState(0.08, markers), {
+  assert.deepEqual(getTravelPhaseState(0.02, markers), {
     robotVisible: false,
     speedlinesVisible: false,
     shouldDezoom: false,
   });
 
-  assert.deepEqual(getTravelPhaseState(0.14, markers), {
-    robotVisible: false,
+  assert.deepEqual(getTravelPhaseState(0.1, markers), {
+    robotVisible: true,
     speedlinesVisible: false,
     shouldDezoom: false,
   });
 
   assert.deepEqual(getTravelPhaseState(0.2, markers), {
     robotVisible: true,
-    speedlinesVisible: false,
+    speedlinesVisible: true,
     shouldDezoom: false,
   });
 
-  assert.deepEqual(getTravelPhaseState(0.3, markers), {
+  assert.deepEqual(getTravelPhaseState(0.5, markers), {
     robotVisible: true,
     speedlinesVisible: true,
     shouldDezoom: false,
   });
 
-  assert.deepEqual(getTravelPhaseState(0.9, markers), {
+  assert.deepEqual(getTravelPhaseState(0.95, markers), {
     robotVisible: false,
     speedlinesVisible: false,
     shouldDezoom: false,

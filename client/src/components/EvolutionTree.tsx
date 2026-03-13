@@ -6,6 +6,7 @@ import { TheiaCinematic } from './TheiaCinematic';
 import { PhyloScene } from './PhyloScene';
 import { MigrationScene } from './MigrationScene';
 import { RobotReact } from './RobotAssets';
+import { usePerformance } from "../contexts/PerformanceContext";
 import {
   CLOSE_VIEW_SCALE,
   getCameraTransformForPoint,
@@ -72,6 +73,7 @@ const TRAVEL_SPEEDLINE_SPECS = Array.from({ length: 24 }, (_, index) => {
 });
 
 export default function EvolutionTree({ currentStep, displayStep, stepsData, revealedSteps, onNodeClick, onNodeActivate, transform, onTransformChange, onTravelComplete, activationKey = 0, subStepMode = false, subStepIndex = 0, onSubStepClick, onClickBackground, onReplayTheia }: EvolutionTreeProps) {
+  const { isLite } = usePerformance();
   const isDragging = useRef(false);
   const hasDragged = useRef(false);
   const startPos = useRef({ x: 0, y: 0 });
@@ -97,10 +99,21 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
   const [showSpeedlines, setShowSpeedlines] = useState(false);
 
   const setSpeedlinesActive = useCallback((active: boolean) => {
-    if (speedlinesActiveRef.current === active) return;
-    speedlinesActiveRef.current = active;
-    setShowSpeedlines(active);
-  }, []);
+    const effective = active && !isLite;
+    if (speedlinesActiveRef.current === effective) return;
+    speedlinesActiveRef.current = effective;
+    setShowSpeedlines(effective);
+  }, [isLite]);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    if (isLite) {
+      svg.pauseAnimations();
+    } else {
+      svg.unpauseAnimations();
+    }
+  }, [isLite]);
 
   const clearTravelMaskCircle = useCallback((maskRef: { current: SVGCircleElement | null }) => {
     if (!maskRef.current) return;
@@ -734,7 +747,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           opacity="0"
           style={{
             pointerEvents: 'none',
-            filter: 'blur(0.8px) drop-shadow(0 0 8px rgba(139,248,255,0.92)) drop-shadow(0 0 16px rgba(0,240,255,0.42))',
+            filter: isLite ? 'none' : 'blur(0.8px) drop-shadow(0 0 8px rgba(139,248,255,0.92)) drop-shadow(0 0 16px rgba(0,240,255,0.42))',
           }}
         />
 
@@ -748,7 +761,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="24" fill="#030816" stroke="#A855F7" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(0); }} style={{ cursor: 'pointer' }} />
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(0) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(0) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
             {/* Explosion cosmique */}
             <circle cx="0" cy="0" r="60" fill="#A855F7" opacity="0.15" filter="url(#glow-f)">
               <animate attributeName="r" values="30;60;50;65;55" dur="3s" repeatCount="indefinite" />
@@ -780,7 +793,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#FFD700" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(1); }} style={{ cursor: 'pointer' }} />
           <g transform="translate(0, -60)" className="char-idle" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(1) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
             {/* Soleil central */}
             <circle cx="0" cy="0" r="25" fill="#FFD700" opacity="0.6" filter="url(#glow-f)">
               <animate attributeName="r" values="22;28;25" dur="2s" repeatCount="indefinite" />
@@ -814,7 +827,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
             r="130"
             fill="#020611"
             style={{
-              filter: 'blur(20px)',
+              filter: isLite ? 'none' : 'blur(20px)',
               opacity: revealedSteps.has(2) || currentStep === 2 ? 0.95 : 0,
               transition: 'opacity 0.35s ease',
             }}
@@ -847,7 +860,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           {/* Contenu SVG Masqué par défaut (Révélé au clic) */}
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(3) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(3) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Arbre et Savane --- */}
             <path d="M -90 40 Q 0 50 90 40 L 90 60 L -90 60 Z" fill="#2E4A22" /> {/* Sol d'herbe sombre */}
@@ -936,7 +949,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(4) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(4) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Aride & Rocheux (Hadar, Ethiopie) --- */}
             {/* Sol */}
@@ -1026,7 +1039,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(5) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(5) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Forêt très dense / Impasse écologique --- */}
             {/* Sol */}
@@ -1127,7 +1140,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(6) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(6) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Grotte ou Campement nocturne --- */}
             {/* Arrière-plan sombre (Nuit) */}
@@ -1289,7 +1302,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(7) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(7) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Toundra / Steppe glaciaire (Froid, herbes rases) --- */}
             {/* Ciel lourd/Brumes de fond */}
@@ -1546,7 +1559,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(9) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(9) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Paroi de Grotte Calcaire --- */}
             {/* Sombre en périphérie, éclairé chaudement au centre */}
@@ -1712,7 +1725,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(10) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(10) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Forêt tempérée post-glaciaire (Clairière) --- */}
             {/* Ciel clair / Aube d'un monde nouveau */}
@@ -1915,7 +1928,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(11) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(11) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Monde sédentaire (Cultures et Mégalithes) --- */}
             {/* Ciel diurne paisible */}
@@ -2069,7 +2082,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           <g transform="translate(0, -90)" className="char-idle" style={{ opacity: revealedSteps.has(12) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(12) ? 'auto' : 'none' }}>
             {/* Opaque scene mask to hide the robot traveling behind */}
-            <circle cx="0" cy="-10" r="130" fill="#020611" style={{ filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
+            <circle cx="0" cy="-10" r="130" fill="#020611" style={isLite ? undefined : { filter: 'blur(20px)' }} opacity="0.95" pointerEvents="none" />
 
             {/* --- DÉCOR : Ziggourat lointaine et Cités de Mésopotamie --- */}
             {/* Ciel majestueux du levant */}
@@ -2163,7 +2176,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
                         r="60"
                         fill="#00F0FF"
                         opacity="0.22"
-                        style={{ filter: 'blur(14px)' }}
+                        style={isLite ? undefined : { filter: 'blur(14px)' }}
                       />
                       <circle
                         cx={TRAVEL_ROBOT_ANCHOR_X}
@@ -2183,7 +2196,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
                     >
                       <g
                         style={{
-                          animation: isTraveling ? 'robotRunBounce 0.18s ease-in-out infinite alternate' : 'none',
+                          animation: (isTraveling && !isLite) ? 'robotRunBounce 0.18s ease-in-out infinite alternate' : 'none',
                           transformOrigin: `${TRAVEL_ROBOT_ANCHOR_X}px ${TRAVEL_ROBOT_ANCHOR_Y + 8}px`,
                           transformBox: 'fill-box',
                         }}
@@ -2193,7 +2206,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
                           style={{
                             transformOrigin: `${TRAVEL_ROBOT_ANCHOR_X}px ${TRAVEL_ROBOT_ANCHOR_Y + 8}px`,
                             transformBox: 'fill-box',
-                            filter: isTraveling ? 'drop-shadow(0 0 10px rgba(176, 240, 255, 0.88))' : 'none',
+                            filter: (isTraveling && !isLite) ? 'drop-shadow(0 0 10px rgba(176, 240, 255, 0.88))' : 'none',
                           }}
                         >
                           <RobotReact />

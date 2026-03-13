@@ -1,6 +1,7 @@
 import { Maximize2, X, Brain, PenTool, BookOpen } from "lucide-react";
 import { EvolutionStep } from "../data/evolutionData";
 import { useRef, useEffect, useState } from "react";
+import { usePerformance } from "../contexts/PerformanceContext";
 
 interface InfoPanelProps {
   step: EvolutionStep | null;
@@ -78,6 +79,7 @@ const TypeWriter = ({ content, speed = 2, resetKey }: { content: string, speed?:
 };
 
 export default function InfoPanel({ step, subStepIndex = 0, isOpen, isHidden, onClose }: InfoPanelProps) {
+  const { isLite } = usePerformance();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [activeTab, setActiveTab] = useState<'histoire' | 'stats' | 'outils'>('histoire');
 
@@ -107,7 +109,7 @@ export default function InfoPanel({ step, subStepIndex = 0, isOpen, isHidden, on
   return (
     <div
       id="info-panel"
-      className={`fixed top-0 w-[500px] max-w-full bg-[var(--color-panel-glass)] backdrop-blur-[15px] border-l border-neon-cyan shadow-[-15px_15px_40px_rgba(0,0,0,0.8)] p-10 box-border overflow-hidden z-[150] pointer-events-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${isOpen && !isHidden ? 'right-0 opacity-100' : '-right-[600px] opacity-0'}`}
+      className={`fixed top-0 w-[500px] max-w-full bg-[var(--color-panel-glass)] ${isLite ? '' : 'backdrop-blur-[15px]'} border-l border-neon-cyan shadow-[-15px_15px_40px_rgba(0,0,0,0.8)] p-10 box-border overflow-hidden z-[150] pointer-events-auto transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col ${isOpen && !isHidden ? 'right-0 opacity-100' : '-right-[600px] opacity-0'}`}
       style={{ height: '100vh' }}
     >
       <button

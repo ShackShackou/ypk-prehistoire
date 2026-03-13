@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { usePerformance } from "../contexts/PerformanceContext";
 
 const STEP_COLORS: { r: number; g: number; b: number }[] = [
   { r: 255, g: 100, b: 0 },
@@ -15,6 +16,7 @@ const STEP_COLORS: { r: number; g: number; b: number }[] = [
 const DEFAULT_COLOR = { r: 0, g: 240, b: 255 };
 
 export default function ParticlesBackground({ currentStep }: { currentStep: number }) {
+  const { isLite } = usePerformance();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mousePos = useRef({ x: -1000, y: -1000 });
   const colorRef = useRef(DEFAULT_COLOR);
@@ -27,6 +29,7 @@ export default function ParticlesBackground({ currentStep }: { currentStep: numb
   }, [currentStep]);
 
   useEffect(() => {
+    if (isLite) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -128,12 +131,13 @@ export default function ParticlesBackground({ currentStep }: { currentStep: numb
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, []);
+  }, [isLite]);
+
+  if (isLite) return null;
 
   return (
     <canvas
       ref={canvasRef}
-      // Removed mix-blend-screen. Screen-wide blend modes are notorious GPU killers.
       className="fixed top-0 left-0 w-screen h-screen pointer-events-none z-0 opacity-80"
     />
   );

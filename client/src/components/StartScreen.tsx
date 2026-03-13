@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { usePerformance, PerformanceMode } from "../contexts/PerformanceContext";
 
 interface StartScreenProps {
     onStart: () => void;
@@ -136,6 +137,7 @@ const FART_ROBOT_SVG = `
 export default function StartScreen({ onStart }: StartScreenProps) {
     const robotWrapperRef = useRef<HTMLDivElement>(null);
     const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
+    const { mode, setMode } = usePerformance();
     const [showRobot, setShowRobot] = useState(false);
     const [showLogo, setShowLogo] = useState(false);
     const [showTitle, setShowTitle] = useState(false);
@@ -260,11 +262,65 @@ export default function StartScreen({ onStart }: StartScreenProps) {
                 Du Big Bang au Néolithique — 13,8 milliards d'années d'évolution en un voyage interactif.
             </p>
 
+            {/* Performance mode selector */}
+            <div style={{
+                display: 'flex',
+                gap: '12px',
+                marginTop: '32px',
+                opacity: (showButton && !launched) ? 1 : 0,
+                transform: showButton ? 'translateY(0)' : 'translateY(15px)',
+                transition: 'opacity 0.8s ease, transform 0.8s ease',
+                pointerEvents: (showButton && !launched) ? 'auto' : 'none',
+            }}>
+                {([
+                    { key: 'normal' as PerformanceMode, label: 'Version Normale', desc: 'Tous les effets visuels' },
+                    { key: 'lite' as PerformanceMode, label: 'PC Ancien', desc: 'Effets allégés' },
+                ]).map(({ key, label, desc }) => {
+                    const selected = mode === key;
+                    return (
+                        <button
+                            key={key}
+                            onClick={() => setMode(key)}
+                            style={{
+                                padding: '10px 20px',
+                                border: `1.5px solid ${selected ? '#00F0FF' : '#333'}`,
+                                borderRadius: '8px',
+                                background: selected ? 'rgba(0,240,255,0.12)' : 'rgba(255,255,255,0.03)',
+                                color: selected ? '#00F0FF' : '#666',
+                                fontSize: '0.8rem',
+                                fontWeight: selected ? 600 : 400,
+                                letterSpacing: '0.05em',
+                                cursor: 'pointer',
+                                transition: 'all 0.25s ease',
+                                textAlign: 'center',
+                                lineHeight: '1.4',
+                            }}
+                            onMouseEnter={(e) => {
+                                if (!selected) {
+                                    e.currentTarget.style.borderColor = '#555';
+                                    e.currentTarget.style.color = '#999';
+                                }
+                            }}
+                            onMouseLeave={(e) => {
+                                if (!selected) {
+                                    e.currentTarget.style.borderColor = '#333';
+                                    e.currentTarget.style.color = '#666';
+                                }
+                            }}
+                        >
+                            {label}
+                            <br />
+                            <span style={{ fontSize: '0.65rem', opacity: 0.7 }}>{desc}</span>
+                        </button>
+                    );
+                })}
+            </div>
+
             {/* LET'S GO!!!!! — always in DOM to prevent flex layout jump */}
             <button
                 onClick={handleLetsGo}
                 style={{
-                    marginTop: '40px',
+                    marginTop: '20px',
                     padding: '14px 48px',
                     border: '2px solid #00F0FF',
                     borderRadius: '50px',
