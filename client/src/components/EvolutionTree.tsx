@@ -357,11 +357,11 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           const approachBrakeStart = getTravelAnimationProgressBetweenMarkers(markers.reveal, markers.hide, markers, 0.9);
           const sourceStep = stepsData[fromIdx];
           const sourceFocusPoint = sourceStep
-            ? getStepSceneMaskData(fromIdx)?.center ?? { x: sourceStep.x, y: sourceStep.y }
+            ? { x: sourceStep.x, y: sourceStep.y }
             : null;
           const departTrackStart = revealProgressRatio;
           const departTrackEnd = revealProgressRatio + (speedlinesProgressRatio - revealProgressRatio) * 0.75;
-          const destFocusPoint = getStepSceneMaskData(toIdx)?.center ?? { x: destStep.x, y: destStep.y };
+          const destFocusPoint = { x: destStep.x, y: destStep.y };
           energyEl = document.querySelector(pathData.id + 'e') as SVGPathElement | null;
           if (energyEl) {
             energyEl.style.transition = 'none';
