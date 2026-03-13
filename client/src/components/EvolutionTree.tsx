@@ -50,6 +50,7 @@ interface EvolutionTreeProps {
   onSubStepClick?: (subIndex: number) => void;
   onClickBackground?: () => void;
   onReplayTheia?: () => void;
+  onReplayAnimation?: (index: number) => void;
 }
 
 const TRAVEL_SPEEDLINE_SPECS = Array.from({ length: 24 }, (_, index) => {
@@ -72,7 +73,7 @@ const TRAVEL_SPEEDLINE_SPECS = Array.from({ length: 24 }, (_, index) => {
   };
 });
 
-export default function EvolutionTree({ currentStep, displayStep, stepsData, revealedSteps, onNodeClick, onNodeActivate, transform, onTransformChange, onTravelComplete, activationKey = 0, subStepMode = false, subStepIndex = 0, onSubStepClick, onClickBackground, onReplayTheia }: EvolutionTreeProps) {
+export default function EvolutionTree({ currentStep, displayStep, stepsData, revealedSteps, onNodeClick, onNodeActivate, transform, onTransformChange, onTravelComplete, activationKey = 0, subStepMode = false, subStepIndex = 0, onSubStepClick, onClickBackground, onReplayTheia, onReplayAnimation }: EvolutionTreeProps) {
   const { isLite } = usePerformance();
   const isDragging = useRef(false);
   const hasDragged = useRef(false);
@@ -767,7 +768,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="55" stroke="#A855F7" />
           <circle className="node-core" r="24" fill="#030816" stroke="#A855F7" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(0); }} style={{ cursor: 'pointer' }} />
           <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(0) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(0) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(0) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(0) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 0) { e.stopPropagation(); onReplayAnimation?.(0); } }}>
             {/* Explosion cosmique */}
             <circle cx="0" cy="0" r="60" fill="#A855F7" opacity="0.15" filter="url(#glow-f)">
               <animate attributeName="r" values="30;60;50;65;55" dur="3s" repeatCount="indefinite" />
@@ -798,7 +799,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-ring" r="52" stroke="#FFD700" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease' }} />
           <circle className="node-core" r="22" fill="#030816" stroke="#FFD700" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(1); }} style={{ cursor: 'pointer' }} />
           <circle cx="0" cy="-70" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -60)" className="char-idle" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(1) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -60)" className="char-idle" style={{ opacity: revealedSteps.has(1) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(1) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 1) { e.stopPropagation(); onReplayAnimation?.(1); } }}>
             {/* Soleil central */}
             <circle cx="0" cy="0" r="25" fill="#FFD700" opacity="0.6" filter="url(#glow-f)">
               <animate attributeName="r" values="22;28;25" dur="2s" repeatCount="indefinite" />
@@ -863,7 +864,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
 
           {/* Contenu SVG Masqué par défaut (Révélé au clic) */}
           <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(3) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(3) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(3) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(3) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 3) { e.stopPropagation(); onReplayAnimation?.(3); } }}>
 
             {/* --- DÉCOR : Arbre et Savane --- */}
             <path d="M -90 40 Q 0 50 90 40 L 90 60 L -90 60 Z" fill="#2E4A22" /> {/* Sol d'herbe sombre */}
@@ -951,7 +952,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(4); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(4) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(4) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(4) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(4) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 4) { e.stopPropagation(); onReplayAnimation?.(4); } }}>
 
             {/* --- DÉCOR : Aride & Rocheux (Hadar, Ethiopie) --- */}
             {/* Sol */}
@@ -1040,7 +1041,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#FF0055" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(5); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-90" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(5) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(5) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -80)" className="char-idle" style={{ opacity: revealedSteps.has(5) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(5) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 5) { e.stopPropagation(); onReplayAnimation?.(5); } }}>
 
             {/* --- DÉCOR : Forêt très dense / Impasse écologique --- */}
             {/* Sol */}
@@ -1140,7 +1141,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(6); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(6) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(6) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(6) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(6) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 6) { e.stopPropagation(); onReplayAnimation?.(6); } }}>
 
             {/* --- DÉCOR : Grotte ou Campement nocturne --- */}
             {/* Arrière-plan sombre (Nuit) */}
@@ -1301,7 +1302,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(7); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(7) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(7) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(7) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(7) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 7) { e.stopPropagation(); onReplayAnimation?.(7); } }}>
 
             {/* --- DÉCOR : Toundra / Steppe glaciaire (Froid, herbes rases) --- */}
             {/* Ciel lourd/Brumes de fond */}
@@ -1436,7 +1437,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#FF0055" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(8); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" style={{ opacity: revealedSteps.has(8) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(8) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" style={{ opacity: revealedSteps.has(8) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(8) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 8) { e.stopPropagation(); onReplayAnimation?.(8); } }}>
 
             {/* --- DÉCOR : Blizzard Glaciaire (Fin du Pléistocène) --- */}
             {/* Arrière-plan sombre et froid */}
@@ -1558,7 +1559,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(9); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(9) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(9) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(9) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(9) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 9) { e.stopPropagation(); onReplayAnimation?.(9); } }}>
 
             {/* --- DÉCOR : Paroi de Grotte Calcaire --- */}
             {/* Sombre en périphérie, éclairé chaudement au centre */}
@@ -1723,7 +1724,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(10); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(10) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(10) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(10) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(10) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 10) { e.stopPropagation(); onReplayAnimation?.(10); } }}>
 
             {/* --- DÉCOR : Forêt tempérée post-glaciaire (Clairière) --- */}
             {/* Ciel clair / Aube d'un monde nouveau */}
@@ -1925,7 +1926,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(11); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-95" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(11) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(11) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -85)" className="char-idle" style={{ opacity: revealedSteps.has(11) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(11) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 11) { e.stopPropagation(); onReplayAnimation?.(11); } }}>
 
             {/* --- DÉCOR : Monde sédentaire (Cultures et Mégalithes) --- */}
             {/* Ciel diurne paisible */}
@@ -2078,7 +2079,7 @@ export default function EvolutionTree({ currentStep, displayStep, stepsData, rev
           <circle className="node-core" r="22" fill="#030816" stroke="#00F0FF" strokeWidth="4" onClick={(e) => { e.stopPropagation(); handleNodeActivate(12); }} style={{ cursor: 'pointer' }} />
 
           <circle cx="0" cy="-100" r="170" fill="#020611" style={isLite ? undefined : { filter: 'blur(24px)' }} opacity="0.95" pointerEvents="none" />
-          <g transform="translate(0, -90)" className="char-idle" style={{ opacity: revealedSteps.has(12) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(12) ? 'auto' : 'none' }}>
+          <g transform="translate(0, -90)" className="char-idle" style={{ opacity: revealedSteps.has(12) ? 1 : 0, transition: 'opacity 1s ease', pointerEvents: revealedSteps.has(12) ? 'auto' : 'none', cursor: 'pointer' }} onClick={(e) => { if (visualCurrentStep === 12) { e.stopPropagation(); onReplayAnimation?.(12); } }}>
 
             {/* --- DÉCOR : Ziggourat lointaine et Cités de Mésopotamie --- */}
             {/* Ciel majestueux du levant */}

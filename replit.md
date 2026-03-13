@@ -45,6 +45,11 @@ Toutes les coordonnées sont cohérentes entre evolutionData.ts et EvolutionTree
 `transX = vpW/2 - pixelX` pour centrer le nœud à l'écran.
 TREE_VIEWBOX_X_OFFSET = 1500 (défini dans travelMath.ts).
 
+## Animation technique
+- Les animations SVG des scènes (beginElement) se déclenchent uniquement à la première visite de chaque nœud (tracking via `animatedSteps` ref dans Home.tsx)
+- Cliquer sur la scène d'un nœud actif rejoue l'animation (replay-on-click via `onReplayAnimation` prop)
+- `prevStep()` et `nextStep()` utilisent tous deux `lastViewedStep.current` en vue globale pour naviguer correctement
+
 ## Raccourcis clavier
 - Flèche Droite/Espace = étape suivante
 - Flèche Gauche = étape précédente

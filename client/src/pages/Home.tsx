@@ -33,6 +33,7 @@ export default function Home() {
   const [warpFlash, setWarpFlash] = useState<boolean>(false);
   const [revealedSteps, setRevealedSteps] = useState<Set<number>>(new Set([0]));
   const visitedSteps = useRef<Set<number>>(new Set([0]));
+  const animatedSteps = useRef<Set<number>>(new Set());
   const [subStepIndex, setSubStepIndex] = useState(0);
   const [subStepMode, setSubStepMode] = useState(false);
   const [isGlobalView, setIsGlobalView] = useState(true);
@@ -227,17 +228,28 @@ export default function Home() {
       }
     }, revealDelay);
 
-    addTimer(() => {
-      const nodeGroup = document.getElementById('node-' + index);
-      if (nodeGroup) {
-        const anims = nodeGroup.querySelectorAll('animate, animateTransform, animateMotion');
-        anims.forEach((anim: any) => {
-          if (typeof anim.beginElement === 'function') {
-            try { anim.beginElement(); } catch (e) { }
-          }
-        });
-      }
-    }, arrivalAnimationDelay);
+    if (!animatedSteps.current.has(index)) {
+      addTimer(() => {
+        triggerStepAnimation(index);
+        animatedSteps.current.add(index);
+      }, arrivalAnimationDelay);
+    }
+  };
+
+  const triggerStepAnimation = (index: number) => {
+    const nodeGroup = document.getElementById('node-' + index);
+    if (nodeGroup) {
+      const anims = nodeGroup.querySelectorAll('animate, animateTransform, animateMotion');
+      anims.forEach((anim: any) => {
+        if (typeof anim.beginElement === 'function') {
+          try { anim.beginElement(); } catch (e) { }
+        }
+      });
+    }
+  };
+
+  const replayAnimation = (index: number) => {
+    triggerStepAnimation(index);
   };
 
   const MAIN_BRANCH_ORDER = [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 12];
@@ -277,10 +289,13 @@ export default function Home() {
     if (subStepMode) setSubStepMode(false);
     setSubStepIndex(0);
 
-    const branchIdx = MAIN_BRANCH_ORDER.indexOf(currentStep);
+    const base = isGlobalView && lastViewedStep.current >= 0
+      ? lastViewedStep.current
+      : currentStep;
+    const branchIdx = MAIN_BRANCH_ORDER.indexOf(base);
     const targetStep = branchIdx > 0
       ? MAIN_BRANCH_ORDER[branchIdx - 1]
-      : currentStep - 1;
+      : base - 1;
 
     if (targetStep >= 0) {
       activateStep(targetStep);
@@ -409,6 +424,7 @@ export default function Home() {
           revealedSteps={revealedSteps}
           onNodeClick={activateStep}
           onNodeActivate={activateStep}
+          onReplayAnimation={replayAnimation}
           transform={transform}
           onTransformChange={setTransform}
           onTravelComplete={commitArrivedStep}
