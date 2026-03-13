@@ -562,7 +562,7 @@ export default function Home() {
 
       {bigBangDone && currentStep >= 0 && (
         <button
-          className="fixed top-[calc(50vh-145px)] -translate-y-1/2 bg-neon-cyan/20 border-l border-y border-neon-cyan text-neon-cyan p-3 pr-4 pl-3 rounded-l-xl z-[150] shadow-[0_-0_15px_rgba(0,240,255,0.3)] hover:bg-neon-cyan/40 hover:pr-6 cursor-pointer group"
+          className="fixed top-[calc(50vh-145px)] -translate-y-1/2 bg-[#030816]/70 backdrop-blur-md border-l border-y border-neon-cyan text-neon-cyan p-3 pr-4 pl-3 rounded-l-xl z-[150] shadow-[0_-0_15px_rgba(0,240,255,0.3)] hover:bg-neon-cyan/40 hover:pr-6 cursor-pointer group"
           onClick={() => {
             soundEngine.playClick();
             if (panelOpen) {
